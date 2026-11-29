@@ -6,7 +6,7 @@
     },
     {
       "name": "vantourenhout m.",
-      "value": 62
+      "value": 63
     },
     {
       "name": "vandeputte n.",
@@ -26,11 +26,11 @@
     },
     {
       "name": "nys t.",
-      "value": 51
+      "value": 53
     },
     {
       "name": "wyseure j.",
-      "value": 46
+      "value": 48
     },
     {
       "name": "orts f.",
@@ -50,11 +50,11 @@
     },
     {
       "name": "michels j.",
-      "value": 34
+      "value": 35
     },
     {
       "name": "mason c.",
-      "value": 33
+      "value": 34
     },
     {
       "name": "ronhaar p.",
@@ -62,7 +62,7 @@
     },
     {
       "name": "kuypers g.",
-      "value": 28
+      "value": 29
     },
     {
       "name": "vandebosch t.",
@@ -78,11 +78,11 @@
     },
     {
       "name": "meeussen w.",
-      "value": 21
+      "value": 22
     },
     {
       "name": "kuhn k.",
-      "value": 20
+      "value": 21
     },
     {
       "name": "van de putte v.",
@@ -259,7 +259,7 @@
   ],
   "p1": {
     "name": "BOGI",
-    "score": 568,
+    "score": 635,
     "budget": 18,
     "roster": [
       "nys t.",
@@ -270,19 +270,13 @@
       "harvey d.",
       "del grosso t."
     ],
-    "starters": [
-      "nys t.",
-      "mason c.",
-      "nieuwenhuis j.",
-      "michels j.",
-      "del grosso t."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
   "p2": {
     "name": "JACOPO",
-    "score": 456,
+    "score": 528,
     "budget": 7,
     "roster": [
       "orts f.",
@@ -293,17 +287,11 @@
       "corsus y.",
       "del grosso t."
     ],
-    "starters": [
-      "orts f.",
-      "meeussen w.",
-      "wyseure j.",
-      "nys t.",
-      "del grosso t."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
-  "raceCount": 11,
+  "raceCount": 12,
   "raceHistory": [
     {
       "id": 1,
@@ -1478,6 +1466,113 @@
         },
         {
           "name": "meeussen w.",
+          "delta": 1,
+          "newVal": 21
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "Coppa del Mondo",
+      "name": "Tabor",
+      "date": "2026-11-29",
+      "top10": [
+        "nys t.",
+        "wyseure j.",
+        "vantourenhout m.",
+        "mason c.",
+        "kuypers g.",
+        "michels j.",
+        "meeussen w.",
+        "kuhn k.",
+        "nieuwenhuis j.",
+        "kamp r."
+      ],
+      "dnfs": [],
+      "p1Points": 67,
+      "p2Points": 72,
+      "p1Details": [
+        {
+          "name": "nys t.",
+          "points": 37
+        },
+        {
+          "name": "mason c.",
+          "points": 16
+        },
+        {
+          "name": "nieuwenhuis j.",
+          "points": 4
+        },
+        {
+          "name": "michels j.",
+          "points": 10
+        },
+        {
+          "name": "del grosso t.",
+          "points": 0
+        }
+      ],
+      "p2Details": [
+        {
+          "name": "orts f.",
+          "points": 0
+        },
+        {
+          "name": "meeussen w.",
+          "points": 8
+        },
+        {
+          "name": "wyseure j.",
+          "points": 27
+        },
+        {
+          "name": "nys t.",
+          "points": 37
+        },
+        {
+          "name": "del grosso t.",
+          "points": 0
+        }
+      ],
+      "priceChanges": [
+        {
+          "name": "vantourenhout m.",
+          "delta": 1,
+          "newVal": 63
+        },
+        {
+          "name": "nys t.",
+          "delta": 2,
+          "newVal": 53
+        },
+        {
+          "name": "wyseure j.",
+          "delta": 2,
+          "newVal": 48
+        },
+        {
+          "name": "michels j.",
+          "delta": 1,
+          "newVal": 35
+        },
+        {
+          "name": "mason c.",
+          "delta": 1,
+          "newVal": 34
+        },
+        {
+          "name": "kuypers g.",
+          "delta": 1,
+          "newVal": 29
+        },
+        {
+          "name": "meeussen w.",
+          "delta": 1,
+          "newVal": 22
+        },
+        {
+          "name": "kuhn k.",
           "delta": 1,
           "newVal": 21
         }
