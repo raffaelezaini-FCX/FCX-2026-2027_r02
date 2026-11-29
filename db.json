@@ -260,18 +260,18 @@
   "p1": {
     "name": "BOGI",
     "score": 568,
-    "budget": 4,
+    "budget": 18,
     "roster": [
-      "wyseure j.",
       "nys t.",
       "bellens j.",
       "mason c.",
       "nieuwenhuis j.",
       "michels j.",
-      "harvey d."
+      "harvey d.",
+      "del grosso t."
     ],
     "starters": [],
-    "tradeDone": false,
+    "tradeDone": true,
     "initialBudget": 170
   },
   "p2": {
