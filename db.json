@@ -6,7 +6,7 @@
     },
     {
       "name": "vantourenhout m.",
-      "value": 63
+      "value": 65
     },
     {
       "name": "vandeputte n.",
@@ -30,11 +30,11 @@
     },
     {
       "name": "wyseure j.",
-      "value": 48
+      "value": 49
     },
     {
       "name": "orts f.",
-      "value": 37
+      "value": 38
     },
     {
       "name": "verstrynge e.",
@@ -66,7 +66,7 @@
     },
     {
       "name": "vandebosch t.",
-      "value": 20
+      "value": 21
     },
     {
       "name": "kamp r.",
@@ -82,7 +82,7 @@
     },
     {
       "name": "kuhn k.",
-      "value": 21
+      "value": 23
     },
     {
       "name": "van de putte v.",
@@ -94,7 +94,7 @@
     },
     {
       "name": "corsus y.",
-      "value": 13
+      "value": 14
     },
     {
       "name": "fontana f.",
@@ -258,7 +258,7 @@
     },
     {
       "name": "van den eijnden g.",
-      "value": 3
+      "value": 4
     },
     {
       "name": "horny c.",
@@ -267,7 +267,7 @@
   ],
   "p1": {
     "name": "BOGI",
-    "score": 635,
+    "score": 647,
     "budget": 13,
     "roster": [
       "nys t.",
@@ -278,19 +278,13 @@
       "harvey d.",
       "orts f."
     ],
-    "starters": [
-      "bellens j.",
-      "mason c.",
-      "michels j.",
-      "harvey d.",
-      "orts f."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
   "p2": {
     "name": "JACOPO",
-    "score": 528,
+    "score": 563,
     "budget": 10,
     "roster": [
       "orts f.",
@@ -301,17 +295,11 @@
       "corsus y.",
       "kuypers g."
     ],
-    "starters": [
-      "orts f.",
-      "meeussen w.",
-      "wyseure j.",
-      "corsus y.",
-      "kuypers g."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
-  "raceCount": 12,
+  "raceCount": 13,
   "raceHistory": [
     {
       "id": 1,
@@ -1595,6 +1583,108 @@
           "name": "kuhn k.",
           "delta": 1,
           "newVal": 21
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "Superprestige",
+      "name": "Ruddervoorde",
+      "date": "2026-12-06",
+      "top10": [
+        "vantourenhout m.",
+        "kuhn k.",
+        "wyseure j.",
+        "orts f.",
+        "van den eijnden g.",
+        "corsus y.",
+        "vandebosch t.",
+        "de bruickere k.",
+        "horny c.",
+        "ferdinande a."
+      ],
+      "dnfs": [],
+      "p1Points": 12,
+      "p2Points": 35,
+      "p1Details": [
+        {
+          "name": "bellens j.",
+          "points": 0
+        },
+        {
+          "name": "mason c.",
+          "points": 0
+        },
+        {
+          "name": "michels j.",
+          "points": 0
+        },
+        {
+          "name": "harvey d.",
+          "points": 0
+        },
+        {
+          "name": "orts f.",
+          "points": 12
+        }
+      ],
+      "p2Details": [
+        {
+          "name": "orts f.",
+          "points": 12
+        },
+        {
+          "name": "meeussen w.",
+          "points": 0
+        },
+        {
+          "name": "wyseure j.",
+          "points": 15
+        },
+        {
+          "name": "corsus y.",
+          "points": 8
+        },
+        {
+          "name": "kuypers g.",
+          "points": 0
+        }
+      ],
+      "priceChanges": [
+        {
+          "name": "vantourenhout m.",
+          "delta": 2,
+          "newVal": 65
+        },
+        {
+          "name": "wyseure j.",
+          "delta": 1,
+          "newVal": 49
+        },
+        {
+          "name": "orts f.",
+          "delta": 1,
+          "newVal": 38
+        },
+        {
+          "name": "vandebosch t.",
+          "delta": 1,
+          "newVal": 21
+        },
+        {
+          "name": "kuhn k.",
+          "delta": 2,
+          "newVal": 23
+        },
+        {
+          "name": "corsus y.",
+          "delta": 1,
+          "newVal": 14
+        },
+        {
+          "name": "van den eijnden g.",
+          "delta": 1,
+          "newVal": 4
         }
       ]
     }
