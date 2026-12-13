@@ -6,7 +6,7 @@
     },
     {
       "name": "vantourenhout m.",
-      "value": 65
+      "value": 67
     },
     {
       "name": "vandeputte n.",
@@ -30,7 +30,7 @@
     },
     {
       "name": "wyseure j.",
-      "value": 49
+      "value": 50
     },
     {
       "name": "orts f.",
@@ -38,7 +38,7 @@
     },
     {
       "name": "verstrynge e.",
-      "value": 30
+      "value": 32
     },
     {
       "name": "del grosso t.",
@@ -50,11 +50,11 @@
     },
     {
       "name": "michels j.",
-      "value": 35
+      "value": 36
     },
     {
       "name": "mason c.",
-      "value": 34
+      "value": 35
     },
     {
       "name": "ronhaar p.",
@@ -62,7 +62,7 @@
     },
     {
       "name": "kuypers g.",
-      "value": 29
+      "value": 30
     },
     {
       "name": "vandebosch t.",
@@ -70,7 +70,7 @@
     },
     {
       "name": "kamp r.",
-      "value": 22
+      "value": 21
     },
     {
       "name": "hendrikx m.",
@@ -78,11 +78,11 @@
     },
     {
       "name": "meeussen w.",
-      "value": 22
+      "value": 23
     },
     {
       "name": "kuhn k.",
-      "value": 23
+      "value": 24
     },
     {
       "name": "van de putte v.",
@@ -267,7 +267,7 @@
   ],
   "p1": {
     "name": "BOGI",
-    "score": 647,
+    "score": 688,
     "budget": 13,
     "roster": [
       "nys t.",
@@ -278,19 +278,13 @@
       "orts f.",
       "haverdings d."
     ],
-    "starters": [
-      "mason c.",
-      "nieuwenhuis j.",
-      "michels j.",
-      "orts f.",
-      "haverdings d."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
   "p2": {
     "name": "JACOPO",
-    "score": 563,
+    "score": 617,
     "budget": 33,
     "roster": [
       "orts f.",
@@ -301,17 +295,11 @@
       "kuypers g.",
       "verstrynge e."
     ],
-    "starters": [
-      "orts f.",
-      "meeussen w.",
-      "wyseure j.",
-      "kuypers g.",
-      "verstrynge e."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
-  "raceCount": 13,
+  "raceCount": 14,
   "raceHistory": [
     {
       "id": 1,
@@ -1697,6 +1685,120 @@
           "name": "van den eijnden g.",
           "delta": 1,
           "newVal": 4
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "Coppa del Mondo",
+      "name": "Glasgow",
+      "date": "2026-12-13",
+      "top10": [
+        "vantourenhout m.",
+        "verstrynge e.",
+        "mason c.",
+        "michels j.",
+        "wyseure j.",
+        "kuhn k.",
+        "meeussen w.",
+        "kuypers g.",
+        "nieuwenhuis j.",
+        "viezzi s."
+      ],
+      "dnfs": [
+        "kamp r."
+      ],
+      "p1Points": 41,
+      "p2Points": 54,
+      "p1Details": [
+        {
+          "name": "mason c.",
+          "points": 21
+        },
+        {
+          "name": "nieuwenhuis j.",
+          "points": 4
+        },
+        {
+          "name": "michels j.",
+          "points": 16
+        },
+        {
+          "name": "orts f.",
+          "points": 0
+        },
+        {
+          "name": "haverdings d.",
+          "points": 0
+        }
+      ],
+      "p2Details": [
+        {
+          "name": "orts f.",
+          "points": 0
+        },
+        {
+          "name": "meeussen w.",
+          "points": 8
+        },
+        {
+          "name": "wyseure j.",
+          "points": 13
+        },
+        {
+          "name": "kuypers g.",
+          "points": 6
+        },
+        {
+          "name": "verstrynge e.",
+          "points": 27
+        }
+      ],
+      "priceChanges": [
+        {
+          "name": "vantourenhout m.",
+          "delta": 2,
+          "newVal": 67
+        },
+        {
+          "name": "wyseure j.",
+          "delta": 1,
+          "newVal": 50
+        },
+        {
+          "name": "verstrynge e.",
+          "delta": 2,
+          "newVal": 32
+        },
+        {
+          "name": "michels j.",
+          "delta": 1,
+          "newVal": 36
+        },
+        {
+          "name": "mason c.",
+          "delta": 1,
+          "newVal": 35
+        },
+        {
+          "name": "kuypers g.",
+          "delta": 1,
+          "newVal": 30
+        },
+        {
+          "name": "kamp r.",
+          "delta": -1,
+          "newVal": 21
+        },
+        {
+          "name": "meeussen w.",
+          "delta": 1,
+          "newVal": 23
+        },
+        {
+          "name": "kuhn k.",
+          "delta": 1,
+          "newVal": 24
         }
       ]
     }
