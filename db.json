@@ -22,7 +22,7 @@
     },
     {
       "name": "sweeck l.",
-      "value": 39
+      "value": 41
     },
     {
       "name": "nys t.",
@@ -30,7 +30,7 @@
     },
     {
       "name": "wyseure j.",
-      "value": 50
+      "value": 52
     },
     {
       "name": "orts f.",
@@ -142,11 +142,11 @@
     },
     {
       "name": "janssen w.",
-      "value": 3
+      "value": 4
     },
     {
       "name": "lejeune g.",
-      "value": 5
+      "value": 6
     },
     {
       "name": "viezzi s.",
@@ -262,12 +262,12 @@
     },
     {
       "name": "horny c.",
-      "value": 2
+      "value": 3
     }
   ],
   "p1": {
     "name": "BOGI",
-    "score": 688,
+    "score": 690,
     "budget": 55,
     "roster": [
       "nys t.",
@@ -278,19 +278,13 @@
       "haverdings d.",
       "sparfel a."
     ],
-    "starters": [
-      "mason c.",
-      "michels j.",
-      "orts f.",
-      "haverdings d.",
-      "sparfel a."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
   "p2": {
     "name": "JACOPO",
-    "score": 617,
+    "score": 632,
     "budget": 30,
     "roster": [
       "orts f.",
@@ -301,17 +295,11 @@
       "verstrynge e.",
       "sparfel a."
     ],
-    "starters": [
-      "orts f.",
-      "wyseure j.",
-      "corsus y.",
-      "kuypers g.",
-      "sparfel a."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
-  "raceCount": 14,
+  "raceCount": 15,
   "raceHistory": [
     {
       "id": 1,
@@ -1811,6 +1799,98 @@
           "name": "kuhn k.",
           "delta": 1,
           "newVal": 24
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "type": "HG Cross",
+      "name": "Mol - Zilvermeercross",
+      "date": "2026-12-17",
+      "top10": [
+        "sweeck l.",
+        "wyseure j.",
+        "lejeune g.",
+        "horny c.",
+        "janssen w.",
+        "vandebosch t.",
+        "de bruickere k.",
+        "kamp r.",
+        "hermans q.",
+        "haverdings d."
+      ],
+      "dnfs": [],
+      "p1Points": 2,
+      "p2Points": 15,
+      "p1Details": [
+        {
+          "name": "mason c.",
+          "points": 0
+        },
+        {
+          "name": "michels j.",
+          "points": 0
+        },
+        {
+          "name": "orts f.",
+          "points": 0
+        },
+        {
+          "name": "haverdings d.",
+          "points": 2
+        },
+        {
+          "name": "sparfel a.",
+          "points": 0
+        }
+      ],
+      "p2Details": [
+        {
+          "name": "orts f.",
+          "points": 0
+        },
+        {
+          "name": "wyseure j.",
+          "points": 15
+        },
+        {
+          "name": "corsus y.",
+          "points": 0
+        },
+        {
+          "name": "kuypers g.",
+          "points": 0
+        },
+        {
+          "name": "sparfel a.",
+          "points": 0
+        }
+      ],
+      "priceChanges": [
+        {
+          "name": "sweeck l.",
+          "delta": 2,
+          "newVal": 41
+        },
+        {
+          "name": "wyseure j.",
+          "delta": 2,
+          "newVal": 52
+        },
+        {
+          "name": "janssen w.",
+          "delta": 1,
+          "newVal": 4
+        },
+        {
+          "name": "lejeune g.",
+          "delta": 1,
+          "newVal": 6
+        },
+        {
+          "name": "horny c.",
+          "delta": 1,
+          "newVal": 3
         }
       ]
     }
