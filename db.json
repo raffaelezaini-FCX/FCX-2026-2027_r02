@@ -291,18 +291,18 @@
   "p2": {
     "name": "JACOPO",
     "score": 689,
-    "budget": 3,
+    "budget": 16,
     "roster": [
       "meeussen w.",
       "wyseure j.",
-      "corsus y.",
       "kuypers g.",
       "verstrynge e.",
       "sparfel a.",
-      "van der poel m."
+      "van der poel m.",
+      "groenendal b."
     ],
     "starters": [],
-    "tradeDone": false,
+    "tradeDone": true,
     "initialBudget": 170
   },
   "raceCount": 16,
