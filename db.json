@@ -278,7 +278,13 @@
       "van der poel m.",
       "nys t."
     ],
-    "starters": [],
+    "starters": [
+      "bellens j.",
+      "mason c.",
+      "michels j.",
+      "haverdings d.",
+      "nys t."
+    ],
     "tradeDone": true,
     "initialBudget": 170
   },
