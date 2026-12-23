@@ -2245,6 +2245,11 @@
       "hash": "9c811741a30c072a0420d99fbf16cd1c97acc0f6f35ec5ec0d44c081d77f70bf",
       "createdAt": "2026-12-23T10:43:41.030Z"
     },
-    "2": null
+    "2": {
+      "account": "JACOPO",
+      "salt": "0385d971916d01b131c9d68b796acfc9",
+      "hash": "a1e658d3d74527d22ac068ebace28d3c1d708273caa124f4277c61f0ba913cc4",
+      "createdAt": "2026-12-23T11:23:55.966Z"
+    }
   }
 }
