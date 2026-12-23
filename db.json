@@ -2241,10 +2241,10 @@
   "auth": {
     "1": {
       "account": "BOGI",
-      "salt": "d2c03ff5152cf4cf8090fde59eb42faa",
-      "hash": "3801908f24f4e0f3f080fb4e527d67f83d924a35387019b9f232ec5d9efa214f",
+      "salt": "b4f2995058450f3e4d76edd1e879e8de",
+      "hash": "7b3e5200775766cba9b40fc59a5aacb68ca08a146658b28227c10a43b1b7de8c",
       "createdAt": "2026-12-23T10:43:41.030Z",
-      "updatedAt": "2026-12-23T11:42:18.019Z"
+      "updatedAt": "2026-12-23T11:47:10.107Z"
     },
     "2": {
       "account": "JACOPO",
