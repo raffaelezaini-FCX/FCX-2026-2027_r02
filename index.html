@@ -273,41 +273,87 @@
             padding: 30px 20px;
             width: 100%;
             max-width: 400px;
-            text-align: center;
+            text-align: left;
         }
 
         .login-card h1 {
             color: var(--primary);
             margin-bottom: 8px;
             font-size: 1.5rem;
+            text-align: center;
         }
 
         .login-card p {
             color: var(--text-secondary);
             font-size: 0.9rem;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
+            text-align: center;
         }
 
-        .btn-login {
-            padding: 16px;
-            font-size: 1.1rem;
-            margin-bottom: 12px;
-            border-radius: 8px;
-            transition: transform 0.1s;
+        .auth-switch {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
         }
 
-        .btn-login:active {
-            transform: scale(0.98);
+        .auth-switch button {
+            margin-top: 0;
+            padding: 8px;
+            font-size: 0.85rem;
+            background: #222;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
         }
 
-        .btn-bogi {
-            background-color: var(--primary);
+        .auth-switch button.active {
+            background: var(--primary);
             color: #000;
+            border-color: var(--primary);
         }
 
-        .btn-jacopo {
-            background-color: var(--secondary);
-            color: #000;
+        .auth-note {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 12px;
+            line-height: 1.4;
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 9500;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .modal-card {
+            max-width: 420px;
+            margin: 40px auto;
+            background: #141414;
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .modal-actions-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .modal-actions-row button {
+            margin-top: 0;
         }
 
         .team-fixed-box {
@@ -365,13 +411,78 @@
         </div>
     </div>
 
-    <!-- SCHERMATA DI LOGIN INIZIALE -->
+    <!-- MODAL ACCOUNT & CAMBIO PASSWORD -->
+    <div id="password-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 style="margin:0; border:none; padding:0; font-size:1.1rem;">Account &amp; Password</h2>
+                <button type="button" onclick="closePasswordModal()" style="width:auto; margin:0; padding:6px 12px; background:#333; color:#fff; font-size:0.85rem;">Chiudi ✕</button>
+            </div>
+
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px;">
+                Utente attivo: <b id="pwd-modal-user" style="color:var(--primary);">--</b>
+            </p>
+
+            <div id="pwd-modal-msg" class="alert" style="display:none;"></div>
+
+            <div class="form-group">
+                <label for="pwd-current">Password attuale</label>
+                <input type="password" id="pwd-current" autocomplete="current-password">
+            </div>
+
+            <div class="form-group">
+                <label for="pwd-new">Nuova password (min. 4 caratteri)</label>
+                <input type="password" id="pwd-new" autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+                <label for="pwd-confirm">Conferma nuova password</label>
+                <input type="password" id="pwd-confirm" autocomplete="new-password">
+            </div>
+
+            <button type="button" onclick="changePassword()">Salva Nuova Password</button>
+
+            <div class="modal-actions-row">
+                <button type="button" class="btn-secondary" onclick="logoutUserFromModal()">Esci / Cambia Utente</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCHERMATA DI LOGIN / REGISTRAZIONE -->
     <div id="login-screen">
         <div class="login-card">
             <h1>FCX 2026/2027 r02</h1>
-            <p>Seleziona il tuo profilo per accedere</p>
-            <button class="btn-login btn-bogi" onclick="selectUser('1')">Accedi come BOGI</button>
-            <button class="btn-login btn-jacopo" onclick="selectUser('2')">Accedi come JACOPO</button>
+            <p id="auth-subtitle">Verifica credenziali o crea account</p>
+
+            <div class="auth-switch">
+                <button type="button" id="btn-mode-login" class="active" onclick="setAuthMode('login')">Accedi</button>
+                <button type="button" id="btn-mode-register" onclick="setAuthMode('register')">Crea Account</button>
+            </div>
+
+            <div id="auth-error" class="alert" style="display:none;"></div>
+
+            <div class="form-group">
+                <label for="auth-account">Account</label>
+                <select id="auth-account" onchange="syncAuthModeWithAccount()">
+                    <option value="1">BOGI</option>
+                    <option value="2">JACOPO</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password" autocomplete="current-password" placeholder="Inserisci password">
+            </div>
+
+            <div class="form-group" id="auth-confirm-group" style="display:none;">
+                <label for="auth-password-confirm">Conferma Password</label>
+                <input type="password" id="auth-password-confirm" autocomplete="new-password" placeholder="Ripeti password">
+            </div>
+
+            <button type="button" id="btn-auth-submit" onclick="handleAuthSubmit()">Accedi</button>
+            <div class="auth-note">
+                Al primo accesso su un account senza password impostata puoi creare l'account. Su questo dispositivo la sessione resta attiva finché non premi <b>⇄</b> in alto.
+            </div>
         </div>
     </div>
 
@@ -382,7 +493,7 @@
                 <h1>FCX 2026/2027</h1>
                 <div id="sync-indicator" class="sync-status sync-sync">Connessione al Cloud...</div>
             </div>
-            <div class="user-pill" onclick="logoutUser()" title="Cambia utente">
+            <div class="user-pill" onclick="openPasswordModal()" title="Gestisci account / Cambia password">
                 <span id="current-user-label">--</span> ⇄
             </div>
         </div>
@@ -659,6 +770,9 @@
         const TOKEN_PART_2 = "qfJk1H2LfUEyhT0JiFMQ";
         const GITHUB_TOKEN = TOKEN_PART_1 + TOKEN_PART_2;
 
+        const SESSION_STORAGE_KEY = "fcx_2026_session_v1";
+        const LOCAL_AUTH_STORAGE_KEY = "fcx_2026_auth_cache_v1";
+
         const pointsTable = {
             "Mondiale": [53, 39, 31, 25, 20, 16, 13, 10, 8, 6],
             "Europeo": [43, 32, 25, 20, 16, 13, 11, 8, 6, 5],
@@ -684,28 +798,205 @@
             p1: { name: "BOGI", score: 0, budget: 170, roster: [], starters: [], tradeDone: false, initialBudget: 170 },
             p2: { name: "JACOPO", score: 0, budget: 170, roster: [], starters: [], tradeDone: false, initialBudget: 170 },
             raceCount: 0,
-            raceHistory: []
+            raceHistory: [],
+            auth: { "1": null, "2": null }
         };
 
         let fileSha = null; 
         let currentPendingRace = null;
         let currentUserId = '1'; // '1' = BOGI, '2' = JACOPO
+        let authMode = 'login'; // 'login' | 'register'
 
-        function selectUser(userId) {
+        function ensureAuthState() {
+            if (!state.auth || typeof state.auth !== 'object') {
+                state.auth = { "1": null, "2": null };
+            }
+            const cached = loadLocalAuthCache();
+            ['1', '2'].forEach(id => {
+                if (!state.auth[id] && cached && cached[id]) {
+                    state.auth[id] = cached[id];
+                }
+            });
+        }
+
+        function loadLocalAuthCache() {
+            try {
+                const raw = localStorage.getItem(LOCAL_AUTH_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveLocalAuthCache() {
+            try {
+                localStorage.setItem(LOCAL_AUTH_STORAGE_KEY, JSON.stringify(state.auth || {}));
+            } catch (e) {
+                console.warn("Cache auth locale non disponibile:", e);
+            }
+        }
+
+        function generateSaltHex() {
+            const bytes = new Uint8Array(16);
+            crypto.getRandomValues(bytes);
+            return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function hashPassword(password, saltHex) {
+            const enc = new TextEncoder();
+            const data = enc.encode(`${saltHex}:${password}`);
+            const digest = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function showAuthError(message) {
+            const el = document.getElementById('auth-error');
+            if (!el) return;
+            el.innerText = message;
+            el.style.display = 'block';
+        }
+
+        function clearAuthError() {
+            const el = document.getElementById('auth-error');
+            if (!el) return;
+            el.innerText = '';
+            el.style.display = 'none';
+        }
+
+        function setAuthMode(mode) {
+            authMode = mode;
+            clearAuthError();
+
+            const isRegister = (mode === 'register');
+            document.getElementById('btn-mode-login').classList.toggle('active', !isRegister);
+            document.getElementById('btn-mode-register').classList.toggle('active', isRegister);
+            document.getElementById('auth-confirm-group').style.display = isRegister ? 'block' : 'none';
+            document.getElementById('btn-auth-submit').innerText = isRegister ? 'Crea Account ed Entra' : 'Accedi';
+            document.getElementById('auth-password').autocomplete = isRegister ? 'new-password' : 'current-password';
+            document.getElementById('auth-subtitle').innerText = isRegister
+                ? 'Imposta la password per il tuo primo accesso'
+                : 'Inserisci credenziali del tuo account';
+        }
+
+        function syncAuthModeWithAccount() {
+            ensureAuthState();
+            const accountId = document.getElementById('auth-account').value;
+            const hasAccount = Boolean(state.auth && state.auth[accountId] && state.auth[accountId].hash);
+            setAuthMode(hasAccount ? 'login' : 'register');
+        }
+
+        function saveSession(userId, credHash) {
+            try {
+                localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+                    userId: String(userId),
+                    credHash: credHash || '',
+                    updatedAt: Date.now()
+                }));
+            } catch (e) {
+                console.warn("Sessione locale non salvata:", e);
+            }
+        }
+
+        function clearSession() {
+            try {
+                localStorage.removeItem(SESSION_STORAGE_KEY);
+            } catch (e) {
+                console.warn("Errore rimozione sessione:", e);
+            }
+        }
+
+        function tryAutoLogin() {
+            ensureAuthState();
+            try {
+                const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+                if (!raw) return false;
+                const session = JSON.parse(raw);
+                const userId = (session && (session.userId === '1' || session.userId === '2')) ? session.userId : null;
+                if (!userId) return false;
+
+                const rec = state.auth[userId];
+                if (rec && rec.hash) {
+                    if (session.credHash && session.credHash === rec.hash) {
+                        activateUserSession(userId);
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function handleAuthSubmit() {
+            clearAuthError();
+            ensureAuthState();
+
+            const userId = document.getElementById('auth-account').value;
+            const password = document.getElementById('auth-password').value;
+            const confirmPassword = document.getElementById('auth-password-confirm').value;
+
+            if (!password || password.length < 4) {
+                showAuthError("Inserisci una password di almeno 4 caratteri.");
+                return;
+            }
+
+            const existing = state.auth[userId];
+
+            if (authMode === 'register') {
+                if (existing && existing.hash) {
+                    showAuthError("Questo account ha già una password. Passa su 'Accedi'.");
+                    return;
+                }
+                if (password !== confirmPassword) {
+                    showAuthError("Le due password non coincidono.");
+                    return;
+                }
+
+                const salt = generateSaltHex();
+                const hash = await hashPassword(password, salt);
+                state.auth[userId] = {
+                    account: (userId === '1') ? state.p1.name : state.p2.name,
+                    salt: salt,
+                    hash: hash,
+                    createdAt: new Date().toISOString()
+                };
+                saveLocalAuthCache();
+                saveSession(userId, hash);
+                activateUserSession(userId);
+                await saveState();
+                return;
+            }
+
+            if (!existing || !existing.hash || !existing.salt) {
+                showAuthError("Account non ancora configurato: passa su 'Crea Account' per impostare la password.");
+                return;
+            }
+
+            const candidateHash = await hashPassword(password, existing.salt);
+            if (candidateHash !== existing.hash) {
+                showAuthError("Account o password non validi.");
+                return;
+            }
+
+            saveLocalAuthCache();
+            saveSession(userId, existing.hash);
+            activateUserSession(userId);
+        }
+
+        function activateUserSession(userId) {
             currentUserId = userId;
             const userName = (userId === '1') ? state.p1.name : state.p2.name;
 
-            // Nascondi schermata login
             document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('auth-password').value = '';
+            document.getElementById('auth-password-confirm').value = '';
+            clearAuthError();
 
-            // Aggiorna badge utente in header
             document.getElementById('current-user-label').innerText = userName;
-
-            // Aggiorna etichette fisse TEAM in Formazione e Mercato
             document.getElementById('lineup-team-display').innerText = userName;
             document.getElementById('market-team-display').innerText = userName;
 
-            // Gestione visibilità funzionalità esclusive BOGI ('1'): scheda Rose, scheda Gara e box Aggiungi Corridore nel Listino
             const navInit = document.getElementById('nav-init');
             const navGara = document.getElementById('nav-gara');
             const cardAddRider = document.getElementById('card-add-rider');
@@ -719,24 +1010,126 @@
                 cardAddRider.style.display = 'none';
             }
 
-            // Aggiorna le viste
             renderStartersInputs();
             resetAndRenderMarketOptions();
             switchTab('home');
         }
 
         function logoutUser() {
+            clearSession();
+            document.getElementById('auth-account').value = currentUserId;
+            document.getElementById('auth-password').value = '';
+            document.getElementById('auth-password-confirm').value = '';
+            syncAuthModeWithAccount();
             document.getElementById('login-screen').style.display = 'flex';
+        }
+
+        function openPasswordModal() {
+            const userName = (currentUserId === '1') ? state.p1.name : state.p2.name;
+            document.getElementById('pwd-modal-user').innerText = userName;
+            document.getElementById('pwd-current').value = '';
+            document.getElementById('pwd-new').value = '';
+            document.getElementById('pwd-confirm').value = '';
+
+            const msgEl = document.getElementById('pwd-modal-msg');
+            msgEl.style.display = 'none';
+            msgEl.innerText = '';
+            msgEl.className = 'alert';
+
+            document.getElementById('password-modal').style.display = 'block';
+        }
+
+        function closePasswordModal() {
+            document.getElementById('password-modal').style.display = 'none';
+        }
+
+        function logoutUserFromModal() {
+            closePasswordModal();
+            logoutUser();
+        }
+
+        function setPasswordModalMessage(text, isSuccess = false) {
+            const msgEl = document.getElementById('pwd-modal-msg');
+            msgEl.innerText = text;
+            msgEl.style.display = 'block';
+            msgEl.className = isSuccess ? 'status-badge status-ok' : 'alert';
+            if (isSuccess) {
+                msgEl.style.width = '100%';
+                msgEl.style.textAlign = 'center';
+                msgEl.style.padding = '10px';
+                msgEl.style.marginBottom = '12px';
+            }
+        }
+
+        async function changePassword() {
+            ensureAuthState();
+
+            const currentPwd = document.getElementById('pwd-current').value;
+            const newPwd = document.getElementById('pwd-new').value;
+            const confirmPwd = document.getElementById('pwd-confirm').value;
+
+            const record = state.auth[currentUserId];
+            if (!record || !record.hash || !record.salt) {
+                setPasswordModalMessage("Nessun account configurato per questo profilo. Esci e usa 'Crea Account'.");
+                return;
+            }
+
+            if (!currentPwd) {
+                setPasswordModalMessage("Inserisci la password attuale.");
+                return;
+            }
+
+            const currentHash = await hashPassword(currentPwd, record.salt);
+            if (currentHash !== record.hash) {
+                setPasswordModalMessage("La password attuale non è corretta.");
+                return;
+            }
+
+            if (!newPwd || newPwd.length < 4) {
+                setPasswordModalMessage("La nuova password deve avere almeno 4 caratteri.");
+                return;
+            }
+
+            if (newPwd !== confirmPwd) {
+                setPasswordModalMessage("La conferma della nuova password non coincide.");
+                return;
+            }
+
+            const newSalt = generateSaltHex();
+            const newHash = await hashPassword(newPwd, newSalt);
+
+            state.auth[currentUserId] = {
+                ...record,
+                salt: newSalt,
+                hash: newHash,
+                updatedAt: new Date().toISOString()
+            };
+
+            saveLocalAuthCache();
+            saveSession(currentUserId, newHash);
+            await saveState();
+
+            document.getElementById('pwd-current').value = '';
+            document.getElementById('pwd-new').value = '';
+            document.getElementById('pwd-confirm').value = '';
+            setPasswordModalMessage("Password aggiornata e sincronizzata.", true);
         }
 
         async function initApp() {
             setSyncStatus("Caricamento da GitHub...", "sync-sync");
             await loadStateFromGitHub();
+            ensureAuthState();
             renderInitSelects();
             renderStartersInputs();
             renderRaceInputs();
             setDefaultRaceDate();
             updateUI();
+
+            if (!tryAutoLogin()) {
+                document.getElementById('auth-account').value = currentUserId;
+                syncAuthModeWithAccount();
+                document.getElementById('login-screen').style.display = 'flex';
+            }
         }
 
         function setSyncStatus(text, className) {
@@ -756,10 +1149,12 @@
                 
                 state = await response.json();
                 if (!state.raceHistory) state.raceHistory = [];
+                ensureAuthState();
                 
                 setSyncStatus("Cloud Sync OK", "sync-ok");
             } catch (error) {
                 console.error("Errore load:", error);
+                ensureAuthState();
                 setSyncStatus("Errore connessione Cloud", "sync-err");
             }
         }
@@ -848,22 +1243,20 @@
             }
         }
 
-        
-        let listinoSortKey = 'name'; // 'name', 'value', 'points'
-        let listinoSortAsc = true;   // true per alfabetico/crescente, false per decrescente
+        let listinoSortKey = 'name';
+        let listinoSortAsc = true;
 
         function setListinoSort(key) {
             if (listinoSortKey === key) {
-                listinoSortAsc = !listinoSortAsc; // Inverti direzione se clicchi sulla stessa colonna
+                listinoSortAsc = !listinoSortAsc;
             } else {
                 listinoSortKey = key;
-                // Default: nome crescente (true), valore/punti decrescente (false)
                 listinoSortAsc = (key === 'name');
             }
             updateUI();
         }
 
-                const rankingInitialPoints = {
+        const rankingInitialPoints = {
             "vantourenhout m.": 20,
             "vandeputte n.": 14,
             "kuypers g.": 13,
@@ -885,7 +1278,6 @@
             const tbody = document.getElementById('tb-ranking');
             if (!tbody) return;
 
-            // Raccogli tutti i nomi dei corridori (sia dal listino sia eventuali presenti nei punti iniziali o nello storico)
             const riderNamesSet = new Set(state.riders.map(r => r.name));
             Object.keys(rankingInitialPoints).forEach(name => riderNamesSet.add(name));
             if (state.raceHistory) {
@@ -917,7 +1309,6 @@
                 };
             });
 
-            // Ordina per punteggio totale decrescente, e a parità per nome alfabetico
             rankingList.sort((a, b) => {
                 if (b.totalPts !== a.totalPts) return b.totalPts - a.totalPts;
                 return a.name.localeCompare(b.name);
@@ -942,8 +1333,7 @@
                 <tr><td><b>${state.p2.name}</b></td><td>${state.p2.score} pt</td><td>${state.p2.budget} Cr</td></tr>
             `;
 
-        let listinoHtml = '';
-            // Calcoliamo i punti per ogni corridore prima di ordinare
+            let listinoHtml = '';
             let ridersWithDetails = state.riders.map(r => {
                 let totalRiderPts = 0;
                 if (state.raceHistory && state.raceHistory.length > 0) {
@@ -954,7 +1344,6 @@
                 return { name: r.name, value: r.value, points: totalRiderPts };
             });
 
-            // Ordiniamo in base a listinoSortKey e listinoSortAsc
             ridersWithDetails.sort((a, b) => {
                 let valA = a[listinoSortKey];
                 let valB = b[listinoSortKey];
@@ -963,7 +1352,6 @@
                     let cmp = valA.localeCompare(valB);
                     return listinoSortAsc ? cmp : -cmp;
                 } else {
-                    // Per punti o valore, ordinamento numerico
                     let cmp = valA - valB;
                     return listinoSortAsc ? cmp : -cmp;
                 }
@@ -1154,7 +1542,6 @@
             switchTab('formazione');
         }
 
-        // TAB FORMAZIONE INDIPENDENTE (SPECULARE AL MERCATO)
         function renderStartersInputs() {
             const pId = currentUserId;
             const p = (pId === '1') ? state.p1 : state.p2;
@@ -1212,7 +1599,6 @@
             switchTab('home');
         }
 
-        // TAB GARA & ANTEPRIMA
         function renderRaceInputs() {
             const statusDiv = document.getElementById('lineup-check-status');
             const p1Ready = state.p1.starters && state.p1.starters.length === 5;
@@ -1386,7 +1772,7 @@
                 <p style="font-size:0.9rem; margin-bottom:4px;"><b>Gara:</b> ${raceName} (${raceType})</p>
                 <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:12px;"><b>Data:</b> ${formattedDate}</p>
                 
-                <h4 style="color:var(--primary); font-size:0.85rem; margin-top:10px;">Top 10 Arrivo & DNF</h4>
+                <h4 style="color:var(--primary); font-size:0.85rem; margin-top:10px;">Top 10 Arrivo &amp; DNF</h4>
                 <ol class="list-numbered" style="padding-left:20px; list-style-type:decimal; margin-bottom:10px;">
                     ${top10.map((r, i) => `<li>${r ? r : '<i>-- vuoto --</i>'}</li>`).join('')}
                 </ol>
@@ -1657,7 +2043,6 @@ Acquisto: ${inName}`);
             switchTab('home');
         }
 
-        
         function openRiderDetail(riderName) {
             const modal = document.getElementById('rider-detail-modal');
             const titleEl = document.getElementById('rider-detail-title');
@@ -1666,13 +2051,9 @@ Acquisto: ${inName}`);
 
             titleEl.innerText = riderName;
 
-            // Recupera dati listino (valore e proprietario eventuale)
             const riderObj = state.riders.find(r => r.name === riderName);
             const currentVal = riderObj ? riderObj.value : '-';
 
-
-
-            // Calcola totali da storico gare
             let totalFcxPts = 0;
             let totalRankingRacePts = 0;
             const initRankingPts = rankingInitialPoints[riderName] || 0;
@@ -1703,7 +2084,6 @@ Acquisto: ${inName}`);
                         resultLabel = `<b style="color:var(--error);">Ritirato (DNF)</b>`;
                     }
 
-                    // Variazione valore in quella gara
                     const pChange = (h.priceChanges || []).find(c => c.name === riderName);
                     const deltaStr = pChange 
                         ? `<span class="${pChange.delta > 0 ? 'val-plus' : 'val-minus'}">${pChange.delta > 0 ? '+' : ''}${pChange.delta} Cr</span>` 
