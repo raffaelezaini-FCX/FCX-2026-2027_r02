@@ -2237,5 +2237,14 @@
         }
       ]
     }
-  ]
+  ],
+  "auth": {
+    "1": {
+      "account": "BOGI",
+      "salt": "aa4c946145263e830ff2621c38615f53",
+      "hash": "9c811741a30c072a0420d99fbf16cd1c97acc0f6f35ec5ec0d44c081d77f70bf",
+      "createdAt": "2026-12-23T10:43:41.030Z"
+    },
+    "2": null
+  }
 }
