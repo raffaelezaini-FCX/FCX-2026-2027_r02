@@ -6,7 +6,7 @@
     },
     {
       "name": "vantourenhout m.",
-      "value": 70
+      "value": 71
     },
     {
       "name": "vandeputte n.",
@@ -18,7 +18,7 @@
     },
     {
       "name": "nieuwenhuis j.",
-      "value": 49
+      "value": 51
     },
     {
       "name": "sweeck l.",
@@ -26,7 +26,7 @@
     },
     {
       "name": "nys t.",
-      "value": 53
+      "value": 54
     },
     {
       "name": "wyseure j.",
@@ -50,7 +50,7 @@
     },
     {
       "name": "michels j.",
-      "value": 38
+      "value": 40
     },
     {
       "name": "mason c.",
@@ -62,7 +62,7 @@
     },
     {
       "name": "kuypers g.",
-      "value": 34
+      "value": 35
     },
     {
       "name": "vandebosch t.",
@@ -74,11 +74,11 @@
     },
     {
       "name": "hendrikx m.",
-      "value": 18
+      "value": 17
     },
     {
       "name": "meeussen w.",
-      "value": 25
+      "value": 26
     },
     {
       "name": "kuhn k.",
@@ -118,7 +118,7 @@
     },
     {
       "name": "mein t.",
-      "value": 5
+      "value": 6
     },
     {
       "name": "meeussen t.",
@@ -267,7 +267,7 @@
   ],
   "p1": {
     "name": "BOGI",
-    "score": 845,
+    "score": 874,
     "budget": 14,
     "roster": [
       "bellens j.",
@@ -278,19 +278,13 @@
       "nys t.",
       "vandebosch t."
     ],
-    "starters": [
-      "bellens j.",
-      "mason c.",
-      "michels j.",
-      "nys t.",
-      "vandebosch t."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
   "p2": {
     "name": "JACOPO",
-    "score": 798,
+    "score": 838,
     "budget": 5,
     "roster": [
       "meeussen w.",
@@ -301,17 +295,11 @@
       "nys t.",
       "hermans q."
     ],
-    "starters": [
-      "meeussen w.",
-      "kuypers g.",
-      "verstrynge e.",
-      "nys t.",
-      "hermans q."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
-  "raceCount": 18,
+  "raceCount": 19,
   "raceHistory": [
     {
       "id": 1,
@@ -2246,6 +2234,115 @@
           "name": "hermans q.",
           "delta": 1,
           "newVal": 16
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "type": "X2O",
+      "name": "Loenhout - Azencross",
+      "date": "2026-12-23",
+      "top10": [
+        "nieuwenhuis j.",
+        "michels j.",
+        "kuypers g.",
+        "meeussen w.",
+        "nys t.",
+        "vantourenhout m.",
+        "mein t.",
+        "fontana f.",
+        "orts f.",
+        "hermans q."
+      ],
+      "dnfs": [
+        "hendrikx m."
+      ],
+      "p1Points": 29,
+      "p2Points": 40,
+      "p1Details": [
+        {
+          "name": "bellens j.",
+          "points": 0
+        },
+        {
+          "name": "mason c.",
+          "points": 0
+        },
+        {
+          "name": "michels j.",
+          "points": 19
+        },
+        {
+          "name": "nys t.",
+          "points": 10
+        },
+        {
+          "name": "vandebosch t.",
+          "points": 0
+        }
+      ],
+      "p2Details": [
+        {
+          "name": "meeussen w.",
+          "points": 12
+        },
+        {
+          "name": "kuypers g.",
+          "points": 15
+        },
+        {
+          "name": "verstrynge e.",
+          "points": 0
+        },
+        {
+          "name": "nys t.",
+          "points": 10
+        },
+        {
+          "name": "hermans q.",
+          "points": 3
+        }
+      ],
+      "priceChanges": [
+        {
+          "name": "vantourenhout m.",
+          "delta": 1,
+          "newVal": 71
+        },
+        {
+          "name": "nieuwenhuis j.",
+          "delta": 2,
+          "newVal": 51
+        },
+        {
+          "name": "nys t.",
+          "delta": 1,
+          "newVal": 54
+        },
+        {
+          "name": "michels j.",
+          "delta": 2,
+          "newVal": 40
+        },
+        {
+          "name": "kuypers g.",
+          "delta": 1,
+          "newVal": 35
+        },
+        {
+          "name": "hendrikx m.",
+          "delta": -1,
+          "newVal": 17
+        },
+        {
+          "name": "meeussen w.",
+          "delta": 1,
+          "newVal": 26
+        },
+        {
+          "name": "mein t.",
+          "delta": 1,
+          "newVal": 6
         }
       ]
     }
