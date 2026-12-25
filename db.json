@@ -30,11 +30,11 @@
     },
     {
       "name": "wyseure j.",
-      "value": 53
+      "value": 55
     },
     {
       "name": "orts f.",
-      "value": 38
+      "value": 39
     },
     {
       "name": "verstrynge e.",
@@ -94,7 +94,7 @@
     },
     {
       "name": "corsus y.",
-      "value": 14
+      "value": 16
     },
     {
       "name": "fontana f.",
@@ -118,7 +118,7 @@
     },
     {
       "name": "mein t.",
-      "value": 6
+      "value": 5
     },
     {
       "name": "meeussen t.",
@@ -142,7 +142,7 @@
     },
     {
       "name": "janssen w.",
-      "value": 4
+      "value": 5
     },
     {
       "name": "lejeune g.",
@@ -198,7 +198,7 @@
     },
     {
       "name": "vanden eynde m.",
-      "value": 1
+      "value": 2
     },
     {
       "name": "thomas t.",
@@ -262,7 +262,7 @@
     },
     {
       "name": "horny c.",
-      "value": 3
+      "value": 4
     },
     {
       "name": "merlier t.",
@@ -270,12 +270,12 @@
     },
     {
       "name": "van lee j.",
-      "value": 1
+      "value": 2
     }
   ],
   "p1": {
     "name": "BOGI",
-    "score": 874,
+    "score": 901,
     "budget": 1,
     "roster": [
       "bellens j.",
@@ -286,14 +286,8 @@
       "vandebosch t.",
       "wyseure j."
     ],
-    "starters": [
-      "bellens j.",
-      "mason c.",
-      "haverdings d.",
-      "vandebosch t.",
-      "wyseure j."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
   "p2": {
@@ -309,17 +303,11 @@
       "hermans q.",
       "del grosso t."
     ],
-    "starters": [
-      "meeussen w.",
-      "kuypers g.",
-      "van der poel m.",
-      "nys t.",
-      "del grosso t."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
-  "raceCount": 19,
+  "raceCount": 20,
   "raceHistory": [
     {
       "id": 1,
@@ -2363,6 +2351,116 @@
           "name": "mein t.",
           "delta": 1,
           "newVal": 6
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "type": "Superprestige",
+      "name": "Zolder",
+      "date": "2026-12-25",
+      "top10": [
+        "wyseure j.",
+        "corsus y.",
+        "orts f.",
+        "janssen w.",
+        "vanden eynde m.",
+        "van lee j.",
+        "horny c.",
+        "hermans q.",
+        "merlier t.",
+        "de bruickere k."
+      ],
+      "dnfs": [
+        "harvey d.",
+        "mein t."
+      ],
+      "p1Points": 27,
+      "p2Points": 0,
+      "p1Details": [
+        {
+          "name": "bellens j.",
+          "points": 0
+        },
+        {
+          "name": "mason c.",
+          "points": 0
+        },
+        {
+          "name": "haverdings d.",
+          "points": 0
+        },
+        {
+          "name": "vandebosch t.",
+          "points": 0
+        },
+        {
+          "name": "wyseure j.",
+          "points": 27
+        }
+      ],
+      "p2Details": [
+        {
+          "name": "meeussen w.",
+          "points": 0
+        },
+        {
+          "name": "kuypers g.",
+          "points": 0
+        },
+        {
+          "name": "van der poel m.",
+          "points": 0
+        },
+        {
+          "name": "nys t.",
+          "points": 0
+        },
+        {
+          "name": "del grosso t.",
+          "points": 0
+        }
+      ],
+      "priceChanges": [
+        {
+          "name": "wyseure j.",
+          "delta": 2,
+          "newVal": 55
+        },
+        {
+          "name": "orts f.",
+          "delta": 1,
+          "newVal": 39
+        },
+        {
+          "name": "corsus y.",
+          "delta": 2,
+          "newVal": 16
+        },
+        {
+          "name": "mein t.",
+          "delta": -1,
+          "newVal": 5
+        },
+        {
+          "name": "janssen w.",
+          "delta": 1,
+          "newVal": 5
+        },
+        {
+          "name": "vanden eynde m.",
+          "delta": 1,
+          "newVal": 2
+        },
+        {
+          "name": "horny c.",
+          "delta": 1,
+          "newVal": 4
+        },
+        {
+          "name": "van lee j.",
+          "delta": 1,
+          "newVal": 2
         }
       ]
     }
