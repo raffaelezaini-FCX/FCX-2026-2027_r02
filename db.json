@@ -286,31 +286,25 @@
       "vandebosch t.",
       "van aert w."
     ],
-    "starters": [
-      "bellens j.",
-      "mason c.",
-      "van der poel m.",
-      "nys t.",
-      "van aert w."
-    ],
+    "starters": [],
     "tradeDone": true,
     "initialBudget": 170
   },
   "p2": {
     "name": "JACOPO",
     "score": 838,
-    "budget": 2,
+    "budget": 8,
     "roster": [
       "meeussen w.",
       "kuypers g.",
       "van der poel m.",
       "groenendal b.",
-      "nys t.",
       "hermans q.",
-      "del grosso t."
+      "del grosso t.",
+      "van aert w."
     ],
     "starters": [],
-    "tradeDone": false,
+    "tradeDone": true,
     "initialBudget": 170
   },
   "raceCount": 20,
