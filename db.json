@@ -6,7 +6,7 @@
     },
     {
       "name": "vantourenhout m.",
-      "value": 72
+      "value": 73
     },
     {
       "name": "vandeputte n.",
@@ -14,7 +14,7 @@
     },
     {
       "name": "van aert w.",
-      "value": 49
+      "value": 51
     },
     {
       "name": "nieuwenhuis j.",
@@ -26,7 +26,7 @@
     },
     {
       "name": "nys t.",
-      "value": 56
+      "value": 57
     },
     {
       "name": "wyseure j.",
@@ -38,11 +38,11 @@
     },
     {
       "name": "verstrynge e.",
-      "value": 33
+      "value": 34
     },
     {
       "name": "del grosso t.",
-      "value": 36
+      "value": 38
     },
     {
       "name": "aerts t.",
@@ -50,7 +50,7 @@
     },
     {
       "name": "michels j.",
-      "value": 40
+      "value": 41
     },
     {
       "name": "mason c.",
@@ -62,7 +62,7 @@
     },
     {
       "name": "kuypers g.",
-      "value": 34
+      "value": 35
     },
     {
       "name": "vandebosch t.",
@@ -110,11 +110,11 @@
     },
     {
       "name": "stromheyer a.",
-      "value": 2
+      "value": 1
     },
     {
       "name": "sparfel a.",
-      "value": 5
+      "value": 6
     },
     {
       "name": "mein t.",
@@ -275,7 +275,7 @@
   ],
   "p1": {
     "name": "BOGI",
-    "score": 978,
+    "score": 1047,
     "budget": 10,
     "roster": [
       "bellens j.",
@@ -286,19 +286,13 @@
       "van aert w.",
       "del grosso t."
     ],
-    "starters": [
-      "haverdings d.",
-      "nys t.",
-      "vandebosch t.",
-      "van aert w.",
-      "del grosso t."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
   "p2": {
     "name": "JACOPO",
-    "score": 910,
+    "score": 980,
     "budget": 8,
     "roster": [
       "meeussen w.",
@@ -309,17 +303,11 @@
       "del grosso t.",
       "van aert w."
     ],
-    "starters": [
-      "meeussen w.",
-      "kuypers g.",
-      "groenendal b.",
-      "del grosso t.",
-      "van aert w."
-    ],
+    "starters": [],
     "tradeDone": false,
     "initialBudget": 170
   },
-  "raceCount": 21,
+  "raceCount": 22,
   "raceHistory": [
     {
       "id": 1,
@@ -2600,6 +2588,121 @@
           "name": "van kempen j.",
           "delta": -1,
           "newVal": 1
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "type": "Coppa del Mondo",
+      "name": "Namur",
+      "date": "2026-12-27",
+      "top10": [
+        "van aert w.",
+        "del grosso t.",
+        "verstrynge e.",
+        "sparfel a.",
+        "michels j.",
+        "nys t.",
+        "vantourenhout m.",
+        "kuypers g.",
+        "mason c.",
+        "kuhn k."
+      ],
+      "dnfs": [
+        "haverdings d.",
+        "stromheyer a."
+      ],
+      "p1Points": 69,
+      "p2Points": 70,
+      "p1Details": [
+        {
+          "name": "haverdings d.",
+          "points": -5
+        },
+        {
+          "name": "nys t.",
+          "points": 10
+        },
+        {
+          "name": "vandebosch t.",
+          "points": 0
+        },
+        {
+          "name": "van aert w.",
+          "points": 37
+        },
+        {
+          "name": "del grosso t.",
+          "points": 27
+        }
+      ],
+      "p2Details": [
+        {
+          "name": "meeussen w.",
+          "points": 0
+        },
+        {
+          "name": "kuypers g.",
+          "points": 6
+        },
+        {
+          "name": "groenendal b.",
+          "points": 0
+        },
+        {
+          "name": "del grosso t.",
+          "points": 27
+        },
+        {
+          "name": "van aert w.",
+          "points": 37
+        }
+      ],
+      "priceChanges": [
+        {
+          "name": "vantourenhout m.",
+          "delta": 1,
+          "newVal": 73
+        },
+        {
+          "name": "van aert w.",
+          "delta": 2,
+          "newVal": 51
+        },
+        {
+          "name": "nys t.",
+          "delta": 1,
+          "newVal": 57
+        },
+        {
+          "name": "verstrynge e.",
+          "delta": 1,
+          "newVal": 34
+        },
+        {
+          "name": "del grosso t.",
+          "delta": 2,
+          "newVal": 38
+        },
+        {
+          "name": "michels j.",
+          "delta": 1,
+          "newVal": 41
+        },
+        {
+          "name": "kuypers g.",
+          "delta": 1,
+          "newVal": 35
+        },
+        {
+          "name": "stromheyer a.",
+          "delta": -1,
+          "newVal": 1
+        },
+        {
+          "name": "sparfel a.",
+          "delta": 1,
+          "newVal": 6
         }
       ]
     }
