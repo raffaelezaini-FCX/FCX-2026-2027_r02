@@ -2,11 +2,11 @@
   "riders": [
     {
       "name": "van der poel m.",
-      "value": 69
+      "value": 71
     },
     {
       "name": "vantourenhout m.",
-      "value": 71
+      "value": 72
     },
     {
       "name": "vandeputte n.",
@@ -14,7 +14,7 @@
     },
     {
       "name": "van aert w.",
-      "value": 48
+      "value": 49
     },
     {
       "name": "nieuwenhuis j.",
@@ -26,11 +26,11 @@
     },
     {
       "name": "nys t.",
-      "value": 54
+      "value": 56
     },
     {
       "name": "wyseure j.",
-      "value": 55
+      "value": 56
     },
     {
       "name": "orts f.",
@@ -38,11 +38,11 @@
     },
     {
       "name": "verstrynge e.",
-      "value": 32
+      "value": 33
     },
     {
       "name": "del grosso t.",
-      "value": 35
+      "value": 36
     },
     {
       "name": "aerts t.",
@@ -62,7 +62,7 @@
     },
     {
       "name": "kuypers g.",
-      "value": 35
+      "value": 34
     },
     {
       "name": "vandebosch t.",
@@ -70,7 +70,7 @@
     },
     {
       "name": "kamp r.",
-      "value": 20
+      "value": 19
     },
     {
       "name": "hendrikx m.",
@@ -78,7 +78,7 @@
     },
     {
       "name": "meeussen w.",
-      "value": 26
+      "value": 27
     },
     {
       "name": "kuhn k.",
@@ -158,7 +158,7 @@
     },
     {
       "name": "van kempen j.",
-      "value": 2
+      "value": 1
     },
     {
       "name": "suarez fernandez k.",
@@ -275,7 +275,7 @@
   ],
   "p1": {
     "name": "BOGI",
-    "score": 901,
+    "score": 978,
     "budget": 8,
     "roster": [
       "bellens j.",
@@ -286,19 +286,13 @@
       "vandebosch t.",
       "van aert w."
     ],
-    "starters": [
-      "mason c.",
-      "van der poel m.",
-      "nys t.",
-      "vandebosch t.",
-      "van aert w."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
   "p2": {
     "name": "JACOPO",
-    "score": 838,
+    "score": 910,
     "budget": 8,
     "roster": [
       "meeussen w.",
@@ -309,17 +303,11 @@
       "del grosso t.",
       "van aert w."
     ],
-    "starters": [
-      "meeussen w.",
-      "kuypers g.",
-      "van der poel m.",
-      "del grosso t.",
-      "van aert w."
-    ],
-    "tradeDone": true,
+    "starters": [],
+    "tradeDone": false,
     "initialBudget": 170
   },
-  "raceCount": 20,
+  "raceCount": 21,
   "raceHistory": [
     {
       "id": 1,
@@ -2473,6 +2461,133 @@
           "name": "van lee j.",
           "delta": 1,
           "newVal": 2
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "type": "Coppa del Mondo",
+      "name": "Gavere",
+      "date": "2026-12-26",
+      "top10": [
+        "van der poel m.",
+        "nys t.",
+        "del grosso t.",
+        "verstrynge e.",
+        "van aert w.",
+        "vantourenhout m.",
+        "wyseure j.",
+        "meeussen w.",
+        "fontana f.",
+        "michels j."
+      ],
+      "dnfs": [
+        "inguanzo macho g.",
+        "van kempen j.",
+        "kuypers g.",
+        "kamp r."
+      ],
+      "p1Points": 77,
+      "p2Points": 72,
+      "p1Details": [
+        {
+          "name": "mason c.",
+          "points": 0
+        },
+        {
+          "name": "van der poel m.",
+          "points": 37
+        },
+        {
+          "name": "nys t.",
+          "points": 27
+        },
+        {
+          "name": "vandebosch t.",
+          "points": 0
+        },
+        {
+          "name": "van aert w.",
+          "points": 13
+        }
+      ],
+      "p2Details": [
+        {
+          "name": "meeussen w.",
+          "points": 6
+        },
+        {
+          "name": "kuypers g.",
+          "points": -5
+        },
+        {
+          "name": "van der poel m.",
+          "points": 37
+        },
+        {
+          "name": "del grosso t.",
+          "points": 21
+        },
+        {
+          "name": "van aert w.",
+          "points": 13
+        }
+      ],
+      "priceChanges": [
+        {
+          "name": "van der poel m.",
+          "delta": 2,
+          "newVal": 71
+        },
+        {
+          "name": "vantourenhout m.",
+          "delta": 1,
+          "newVal": 72
+        },
+        {
+          "name": "van aert w.",
+          "delta": 1,
+          "newVal": 49
+        },
+        {
+          "name": "nys t.",
+          "delta": 2,
+          "newVal": 56
+        },
+        {
+          "name": "wyseure j.",
+          "delta": 1,
+          "newVal": 56
+        },
+        {
+          "name": "verstrynge e.",
+          "delta": 1,
+          "newVal": 33
+        },
+        {
+          "name": "del grosso t.",
+          "delta": 1,
+          "newVal": 36
+        },
+        {
+          "name": "kuypers g.",
+          "delta": -1,
+          "newVal": 34
+        },
+        {
+          "name": "kamp r.",
+          "delta": -1,
+          "newVal": 19
+        },
+        {
+          "name": "meeussen w.",
+          "delta": 1,
+          "newVal": 27
+        },
+        {
+          "name": "van kempen j.",
+          "delta": -1,
+          "newVal": 1
         }
       ]
     }
