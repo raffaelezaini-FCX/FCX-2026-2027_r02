@@ -356,6 +356,18 @@
             margin-top: 0;
         }
 
+        .team-name-link {
+            width: auto;
+            margin: 0;
+            padding: 0;
+            background: none;
+            color: var(--primary);
+            font: inherit;
+            text-align: left;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
         .team-fixed-box {
             width: 100%;
             padding: 10px 12px;
@@ -408,6 +420,26 @@
             <div id="rider-detail-summary" style="margin-bottom:15px;"></div>
             <h3 style="font-size:0.95rem; color:var(--secondary); margin-bottom:8px;">Storico Risultati Gare</h3>
             <div id="rider-detail-history"></div>
+        </div>
+    </div>
+
+    <!-- DETTAGLIO ROSA TEAM -->
+    <div id="team-roster-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="team-roster-title" onclick="if(event.target === this) closeTeamRoster()">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="team-roster-title" style="margin:0; border:none; padding:0; font-size:1.1rem;">Rosa Team</h2>
+                <button type="button" onclick="closeTeamRoster()" style="width:auto; margin:0; padding:6px 12px; background:#333; color:#fff; font-size:0.85rem;">Chiudi ✕</button>
+            </div>
+            <div id="team-roster-info"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Corridore</th>
+                        <th>Valore</th>
+                    </tr>
+                </thead>
+                <tbody id="team-roster-table"></tbody>
+            </table>
         </div>
     </div>
 
@@ -514,34 +546,6 @@
                         </tr>
                     </thead>
                     <tbody id="tb-classifica"></tbody>
-                </table>
-            </div>
-
-            <div class="card">
-                <h2 id="title-p1">Rosa BOGI</h2>
-                <div id="info-p1"></div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Corridore</th>
-                            <th>Valore</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tb-rosa1"></tbody>
-                </table>
-            </div>
-
-            <div class="card">
-                <h2 id="title-p2">Rosa JACOPO</h2>
-                <div id="info-p2"></div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Corridore</th>
-                            <th>Valore</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tb-rosa2"></tbody>
                 </table>
             </div>
         </div>
@@ -1329,8 +1333,8 @@
 
         function updateUI() {
             document.getElementById('tb-classifica').innerHTML = `
-                <tr><td><b>${state.p1.name}</b></td><td>${state.p1.score} pt</td><td>${state.p1.budget} Cr</td></tr>
-                <tr><td><b>${state.p2.name}</b></td><td>${state.p2.score} pt</td><td>${state.p2.budget} Cr</td></tr>
+                <tr><td><button type="button" class="team-name-link" onclick="openTeamRoster('p1')">${state.p1.name}</button></td><td>${state.p1.score} pt</td><td>${state.p1.budget} Cr</td></tr>
+                <tr><td><button type="button" class="team-name-link" onclick="openTeamRoster('p2')">${state.p2.name}</button></td><td>${state.p2.score} pt</td><td>${state.p2.budget} Cr</td></tr>
             `;
 
             let listinoHtml = '';
@@ -1363,8 +1367,6 @@
             });
             document.getElementById('tb-listino').innerHTML = listinoHtml;
 
-            renderRosterTable('tb-rosa1', 'info-p1', state.p1);
-            renderRosterTable('tb-rosa2', 'info-p2', state.p2);
             renderRanking();
         }
 
@@ -2041,6 +2043,17 @@ Acquisto: ${inName}`);
             
             resetAndRenderMarketOptions();
             switchTab('home');
+        }
+
+        function openTeamRoster(teamId) {
+            const participant = teamId === 'p1' ? state.p1 : state.p2;
+            document.getElementById('team-roster-title').innerText = `Rosa ${participant.name}`;
+            renderRosterTable('team-roster-table', 'team-roster-info', participant);
+            document.getElementById('team-roster-modal').style.display = 'block';
+        }
+
+        function closeTeamRoster() {
+            document.getElementById('team-roster-modal').style.display = 'none';
         }
 
         function openRiderDetail(riderName) {
