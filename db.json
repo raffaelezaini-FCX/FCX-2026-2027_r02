@@ -309,7 +309,13 @@
       "del grosso t.",
       "van aert w."
     ],
-    "starters": [],
+    "starters": [
+      "meeussen w.",
+      "kuypers g.",
+      "groenendal b.",
+      "hermans q.",
+      "van aert w."
+    ],
     "tradeDone": true,
     "initialBudget": 170
   },
