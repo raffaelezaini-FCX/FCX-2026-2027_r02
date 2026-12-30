@@ -299,7 +299,7 @@
   "p2": {
     "name": "JACOPO",
     "score": 1030,
-    "budget": 2,
+    "budget": 7,
     "roster": [
       "meeussen w.",
       "kuypers g.",
@@ -307,10 +307,10 @@
       "groenendal b.",
       "hermans q.",
       "del grosso t.",
-      "nys t."
+      "van aert w."
     ],
     "starters": [],
-    "tradeDone": false,
+    "tradeDone": true,
     "initialBudget": 170
   },
   "raceCount": 23,
