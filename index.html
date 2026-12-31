@@ -389,6 +389,20 @@
             gap: 5px;
         }
 
+        .team-row {
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .team-row:hover {
+            background-color: var(--surface-hover);
+        }
+
+        .team-link {
+            text-decoration: underline;
+            text-decoration-color: rgba(116, 245, 72, 0.5);
+        }
+
     </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#bb86fc">
@@ -408,6 +422,18 @@
             <div id="rider-detail-summary" style="margin-bottom:15px;"></div>
             <h3 style="font-size:0.95rem; color:var(--secondary); margin-bottom:8px;">Storico Risultati Gare</h3>
             <div id="rider-detail-history"></div>
+        </div>
+    </div>
+
+    <!-- MODAL TEAM / GESTIONE FORMAZIONE -->
+    <div id="team-detail-modal" class="modal-backdrop">
+        <div class="modal-card" style="max-width:520px; margin:20px auto;">
+            <div class="modal-header">
+                <h2 id="team-modal-title" style="margin:0; border:none; padding:0; font-size:1.15rem;">Rosa Team</h2>
+                <button type="button" onclick="closeTeamModal()" style="width:auto; margin:0; padding:6px 12px; background:#333; color:#fff; font-size:0.85rem;">Chiudi ✕</button>
+            </div>
+            <div id="team-modal-info" style="margin-bottom:12px;"></div>
+            <div id="team-modal-body"></div>
         </div>
     </div>
 
@@ -501,72 +527,23 @@
 
     <div class="container">
 
-        <!-- TAB CLASSIFICA & ROSE -->
+        <!-- TAB CLASSIFICA (SOLO CLASSIFICA, CLICK SU TEAM PER APRIRE BOX FORMAZIONE) -->
         <div id="tab-home" class="tab-content active">
             <div class="card">
                 <h2>Classifica Generale</h2>
+                <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:10px;">
+                    Clicca su un team per visualizzarne la rosa o gestire i cinque titolari.
+                </p>
                 <table>
                     <thead>
                         <tr>
-                            <th>Team</th>
+                            <th>Partecipante</th>
                             <th>Punti Totali</th>
                             <th>Budget Res.</th>
                         </tr>
                     </thead>
                     <tbody id="tb-classifica"></tbody>
                 </table>
-            </div>
-
-            <div class="card">
-                <h2 id="title-p1">Rosa BOGI</h2>
-                <div id="info-p1"></div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Corridore</th>
-                            <th>Valore</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tb-rosa1"></tbody>
-                </table>
-            </div>
-
-            <div class="card">
-                <h2 id="title-p2">Rosa JACOPO</h2>
-                <div id="info-p2"></div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Corridore</th>
-                            <th>Valore</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tb-rosa2"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- TAB SCHIERAMENTO FORMAZIONE -->
-        <div id="tab-formazione" class="tab-content">
-            <div class="card">
-                <h2>Schiera Formazione Prossima Gara</h2>
-                <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">
-                    Seleziona i <b>5 titolari</b> dalla tua rosa.
-                </p>
-
-                <div class="form-group">
-                    <label>TEAM</label>
-                    <div id="lineup-team-display" class="team-fixed-box">BOGI</div>
-                </div>
-
-                <div id="lineup-status-msg"></div>
-
-                <div id="lineup-form-container">
-                    <h3 style="margin-top:10px; color:var(--primary);">I tuoi 5 Titolari</h3>
-                    <div id="starters-checkboxes" style="margin-top:8px;"></div>
-
-                    <button onclick="saveLineupsIndependent()" style="margin-top:15px;">Conferma e Salva Formazione</button>
-                </div>
             </div>
         </div>
 
@@ -586,7 +563,7 @@
                             <option value="Coppa del Mondo">Coppa del Mondo</option>
                             <option value="Superprestige">Superprestige</option>
                             <option value="X2O">X2O Trofee</option>
-                            <option value="HG Cross">HG Cross</option>
+                            <option value="HG Cross">HG Cross (ex Exact)</option>
                             <option value="Camp. Nazionali">Campionati Nazionali</option>
                         </select>
                     </div>
@@ -632,7 +609,7 @@
             <div class="card">
                 <h2>Storico Gare e Variazioni</h2>
                 <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">
-                    
+                    Top 10 e dnf
                 </p>
                 <div id="history-container"></div>
             </div>
@@ -643,7 +620,7 @@
             <div class="card">
                 <h2>Modulo Scambi</h2>
                 <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">
-                    È consentito al massimo 1 scambio per team ad ogni gara.
+                    È consentito al massimo 1 scambio per partecipante ad ogni gara. Il nuovo acquisto eredita automaticamente lo stato (titolare/riserva) del corridore ceduto.
                 </p>
 
                 <div class="form-group">
@@ -711,13 +688,16 @@
                 <h2>Ranking Generale</h2>
                 <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">
                     Calcolato così: 10 pt al 1°, 9 al 2°, ..., 1 al 10°.
+                    Trend: rispetto a 4 gare prima
                 </p>
                 <table>
                     <thead>
                         <tr>
-                            <th style="width:40px;">#</th>
+                            <th style="width:34px; text-align:center; white-space:nowrap;" title="Andamento rispetto a 4 gare fa"><span style="color:#4CAF50; font-size:0.75rem;">▲</span><span style="color:#F44336; font-size:0.75rem;">▼</span></th>
+                            <th style="width:48px; text-align:center;" title="Posizione 4 gare fa">( )</th>
+                            <th style="width:36px;">#</th>
                             <th>Corridore</th>
-                            <th style="text-align:right;">Punti</th>
+                            <th style="text-align:right; white-space:nowrap;">Punti</th>
                         </tr>
                     </thead>
                     <tbody id="tb-ranking"></tbody>
@@ -747,10 +727,9 @@
 
     </div>
 
-    <!-- NAVBAR IN BASSO -->
+    <!-- NAVBAR IN BASSO (SENZA FORMZAZIONE) -->
     <div class="nav-bar">
         <div class="nav-item active" onclick="switchTab('home')">Home</div>
-        <div class="nav-item" onclick="switchTab('formazione')">Formazione</div>
         <div class="nav-item" id="nav-gara" onclick="switchTab('gara')">Gara</div>
         <div class="nav-item" onclick="switchTab('historico')">Storico</div>
         <div class="nav-item" onclick="switchTab('mercato')">Mercato</div>
@@ -805,6 +784,7 @@
         let fileSha = null; 
         let currentPendingRace = null;
         let currentUserId = '1'; // '1' = BOGI, '2' = JACOPO
+        let activeTeamModalId = null;
         let authMode = 'login'; // 'login' | 'register'
 
         function ensureAuthState() {
@@ -994,7 +974,6 @@
             clearAuthError();
 
             document.getElementById('current-user-label').innerText = userName;
-            document.getElementById('lineup-team-display').innerText = userName;
             document.getElementById('market-team-display').innerText = userName;
 
             const navInit = document.getElementById('nav-init');
@@ -1010,7 +989,6 @@
                 cardAddRider.style.display = 'none';
             }
 
-            renderStartersInputs();
             resetAndRenderMarketOptions();
             switchTab('home');
         }
@@ -1115,12 +1093,123 @@
             setPasswordModalMessage("Password aggiornata e sincronizzata.", true);
         }
 
+        // MODAL TEAM & GESTIONE FORMAZIONE
+        function openTeamModal(teamId) {
+            activeTeamModalId = teamId;
+            const p = (teamId === '1') ? state.p1 : state.p2;
+            const isOwner = (teamId === currentUserId);
+
+            document.getElementById('team-modal-title').innerText = `Rosa ${p.name}`;
+            const infoEl = document.getElementById('team-modal-info');
+            const bodyEl = document.getElementById('team-modal-body');
+
+            if (!p.roster || p.roster.length === 0) {
+                infoEl.innerHTML = `<span style="color:var(--error);">Rosa non ancora definita!</span>`;
+                bodyEl.innerHTML = '';
+                document.getElementById('team-detail-modal').style.display = 'block';
+                return;
+            }
+
+            const totalVal = p.roster.reduce((sum, rName) => {
+                const r = state.riders.find(x => x.name === rName);
+                return sum + (r ? r.value : 0);
+            }, 0);
+
+            infoEl.innerHTML = `
+                <p style="font-size:0.85rem; color:var(--text-secondary);">
+                    Valore Squadra: <b style="color:var(--text-primary);">${totalVal} Cr</b> | Budget Residuo: <b style="color:var(--secondary);">${p.budget} Cr</b>
+                </p>`;
+
+            if (isOwner) {
+                let html = `<p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:10px;">
+                    Seleziona esattamente <b>5 titolari</b>. La formazione rimane salvata anche dopo le gare finché non la modifichi.
+                </p>`;
+
+                p.roster.forEach(rName => {
+                    const r = state.riders.find(x => x.name === rName);
+                    const val = r ? r.value : 0;
+                    const isChecked = (p.starters || []).includes(rName) ? 'checked' : '';
+                    html += `
+                        <div class="checkbox-group">
+                            <input type="checkbox" name="modal-starter-player" value="${rName}" id="mchk-${rName}" ${isChecked} onchange="limitCheckboxes('modal-starter-player', 5)">
+                            <label for="mchk-${rName}" style="display:flex; justify-content:space-between; align-items:center;">
+                                <span>${rName}</span>
+                                <span style="font-size:0.8rem; color:var(--text-secondary);">${val} Cr</span>
+                            </label>
+                        </div>`;
+                });
+
+                html += `<button type="button" onclick="saveLineupFromModal()" style="margin-top:12px;">Salva Formazione</button>`;
+                bodyEl.innerHTML = html;
+            } else {
+                let html = `
+                    <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:8px;">
+                        Visualizzazione rosa (solo lettura).
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Corridore</th>
+                                <th style="text-align:right;">Valore</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+
+                p.roster.forEach(rName => {
+                    const r = state.riders.find(x => x.name === rName);
+                    const val = r ? r.value : 0;
+                    const isStarter = (p.starters || []).includes(rName);
+                    html += `<tr>
+                        <td>${rName} ${isStarter ? '<span class="status-badge status-ok">TITOLARE</span>' : ''}</td>
+                        <td style="text-align:right;">${val} Cr</td>
+                    </tr>`;
+                });
+
+                html += `</tbody></table>`;
+                bodyEl.innerHTML = html;
+            }
+
+            document.getElementById('team-detail-modal').style.display = 'block';
+        }
+
+        function closeTeamModal() {
+            document.getElementById('team-detail-modal').style.display = 'none';
+            activeTeamModalId = null;
+        }
+
+        function saveLineupFromModal() {
+            if (activeTeamModalId !== currentUserId) return;
+            const p = (currentUserId === '1') ? state.p1 : state.p2;
+
+            const selectedStarters = Array.from(document.getElementsByName('modal-starter-player'))
+                .filter(c => c.checked).map(c => c.value);
+
+            if (selectedStarters.length !== 5) {
+                alert("Devi selezionare esattamente 5 titolari!");
+                return;
+            }
+
+            p.starters = selectedStarters;
+            saveState();
+            alert(`Formazione di ${p.name} salvata con successo sul Cloud!`);
+            closeTeamModal();
+        }
+
+        function limitCheckboxes(groupName, maxAllowed) {
+            const checkboxes = document.getElementsByName(groupName);
+            const checkedCount = Array.from(checkboxes).filter(c => c.checked).length;
+
+            if (checkedCount > maxAllowed) {
+                event.target.checked = false;
+                alert(`Puoi selezionare al massimo ${maxAllowed} titolari!`);
+            }
+        }
+
         async function initApp() {
             setSyncStatus("Caricamento da GitHub...", "sync-sync");
             await loadStateFromGitHub();
             ensureAuthState();
             renderInitSelects();
-            renderStartersInputs();
             renderRaceInputs();
             setDefaultRaceDate();
             updateUI();
@@ -1224,13 +1313,11 @@
             document.getElementById('tab-' + tabId).classList.add('active');
             
             const navItems = document.querySelectorAll('.nav-item');
-            const tabMap = ['home', 'formazione', 'gara', 'historico', 'mercato', 'listino', 'ranking', 'init'];
+            const tabMap = ['home', 'gara', 'historico', 'mercato', 'listino', 'ranking', 'init'];
             const idx = tabMap.indexOf(tabId);
             if (idx !== -1 && navItems[idx]) navItems[idx].classList.add('active');
 
-            if (tabId === 'formazione') {
-                renderStartersInputs();
-            } else if (tabId === 'gara') {
+            if (tabId === 'gara') {
                 renderRaceInputs();
             } else if (tabId === 'historico') {
                 renderHistory();
@@ -1288,39 +1375,93 @@
                 });
             }
 
-            const rankingList = Array.from(riderNamesSet).map(name => {
-                const initPts = rankingInitialPoints[name] || 0;
-                let racePts = 0;
+            const history = state.raceHistory || [];
+            const hasPreviousRace = history.length > 0;
+            const prevHistory = hasPreviousRace ? history.slice(0, Math.max(0, history.length - 4)) : [];
 
-                if (state.raceHistory && state.raceHistory.length > 0) {
-                    state.raceHistory.forEach(h => {
+            const ridersWithResultsSet = new Set();
+            history.forEach(h => {
+                (h.top10 || []).forEach(name => {
+                    if (name) ridersWithResultsSet.add(name);
+                });
+                (h.dnfs || []).forEach(name => {
+                    if (name) ridersWithResultsSet.add(name);
+                });
+            });
+
+            function computeRankingList(raceSlice) {
+                const list = Array.from(riderNamesSet).map(name => {
+                    const initPts = rankingInitialPoints[name] || 0;
+                    let racePts = 0;
+
+                    raceSlice.forEach(h => {
                         const posIndex = (h.top10 || []).indexOf(name);
                         if (posIndex !== -1 && posIndex < 10) {
                             racePts += rankingRacePoints[posIndex];
                         }
                     });
-                }
 
-                return {
-                    name: name,
-                    initPts: initPts,
-                    racePts: racePts,
-                    totalPts: initPts + racePts
-                };
-            });
+                    return {
+                        name: name,
+                        initPts: initPts,
+                        racePts: racePts,
+                        totalPts: initPts + racePts
+                    };
+                });
 
-            rankingList.sort((a, b) => {
-                if (b.totalPts !== a.totalPts) return b.totalPts - a.totalPts;
-                return a.name.localeCompare(b.name);
-            });
+                list.sort((a, b) => {
+                    const aHas = ridersWithResultsSet.has(a.name) ? 1 : 0;
+                    const bHas = ridersWithResultsSet.has(b.name) ? 1 : 0;
+                    if (bHas !== aHas) return bHas - aHas;
+                    if (b.totalPts !== a.totalPts) return b.totalPts - a.totalPts;
+                    return a.name.localeCompare(b.name);
+                });
+
+                return list;
+            }
+
+            const currentRanking = computeRankingList(history);
+            const prevPosMap = {};
+            if (hasPreviousRace) {
+                const prevRanking = computeRankingList(prevHistory);
+                prevRanking.forEach((r, idx) => {
+                    prevPosMap[r.name] = idx + 1;
+                });
+            }
 
             let html = '';
-            rankingList.forEach((r, idx) => {
+            currentRanking.forEach((r, idx) => {
+                const hasResults = ridersWithResultsSet.has(r.name);
+                const currentPos = idx + 1;
+                const prevPos = hasPreviousRace ? prevPosMap[r.name] : null;
+
+                let trendHtml = '<span style="color:var(--text-secondary);">-</span>';
+                let prevPosText = '-';
+                let currentPosText = '-';
+
+                if (hasResults) {
+                    currentPosText = `${currentPos}°`;
+                    trendHtml = '<span style="color:var(--text-secondary); font-weight:bold;">=</span>';
+
+                    if (hasPreviousRace && prevPos !== undefined && prevPos !== null) {
+                        prevPosText = `${prevPos}°`;
+                        if (currentPos < prevPos) {
+                            trendHtml = '<span style="color:#4CAF50; font-size:0.85rem;" title="In salita">▲</span>';
+                        } else if (currentPos > prevPos) {
+                            trendHtml = '<span style="color:#F44336; font-size:0.85rem;" title="In discesa">▼</span>';
+                        } else {
+                            trendHtml = '<span style="color:var(--text-secondary); font-weight:bold;" title="Invariato">=</span>';
+                        }
+                    }
+                }
+
                 const ptsColor = r.totalPts > 0 ? 'var(--secondary)' : 'var(--text-secondary)';
                 html += `<tr>
-                    <td style="color:var(--text-secondary);">${idx + 1}°</td>
-                    <td onclick="openRiderDetail('${r.name.replace(/'/g, "\'")}')" style="cursor:pointer; text-decoration:underline; text-decoration-color:rgba(116, 245, 72, 0.4);">${r.name}</td>
-                    <td style="text-align:right; color:${ptsColor}; font-weight:bold;">${r.totalPts} pt</td>
+                    <td style="text-align:center;">${trendHtml}</td>
+                    <td style="text-align:center; color:var(--text-secondary);">${prevPosText}</td>
+                    <td style="color:var(--text-secondary);">${currentPosText}</td>
+                    <td onclick="openRiderDetail('${r.name.replace(/'/g, "\\'")}')" style="cursor:pointer; text-decoration:underline; text-decoration-color:rgba(116, 245, 72, 0.4);">${r.name}</td>
+                    <td style="text-align:right; white-space:nowrap; color:${ptsColor}; font-weight:bold;">${r.totalPts} pt</td>
                 </tr>`;
             });
 
@@ -1329,8 +1470,16 @@
 
         function updateUI() {
             document.getElementById('tb-classifica').innerHTML = `
-                <tr><td><b>${state.p1.name}</b></td><td>${state.p1.score} pt</td><td>${state.p1.budget} Cr</td></tr>
-                <tr><td><b>${state.p2.name}</b></td><td>${state.p2.score} pt</td><td>${state.p2.budget} Cr</td></tr>
+                <tr class="team-row" onclick="openTeamModal('1')">
+                    <td><b class="team-link">${state.p1.name}</b></td>
+                    <td>${state.p1.score} pt</td>
+                    <td>${state.p1.budget} Cr</td>
+                </tr>
+                <tr class="team-row" onclick="openTeamModal('2')">
+                    <td><b class="team-link">${state.p2.name}</b></td>
+                    <td>${state.p2.score} pt</td>
+                    <td>${state.p2.budget} Cr</td>
+                </tr>
             `;
 
             let listinoHtml = '';
@@ -1359,37 +1508,11 @@
 
             ridersWithDetails.forEach(r => {
                 const ptsColor = r.points > 0 ? 'var(--secondary)' : (r.points < 0 ? 'var(--error)' : 'var(--text-secondary)');
-                listinoHtml += `<tr><td onclick="openRiderDetail('${r.name.replace(/'/g, "\'")}')" style="cursor:pointer; text-decoration:underline; text-decoration-color:rgba(116, 245, 72, 0.4);">${r.name}</td><td><b>${r.value} Cr</b></td><td style="color:${ptsColor}; font-weight:bold;">${r.points} pt</td></tr>`;
+                listinoHtml += `<tr><td onclick="openRiderDetail('${r.name.replace(/'/g, "\\'")}')" style="cursor:pointer; text-decoration:underline; text-decoration-color:rgba(116, 245, 72, 0.4);">${r.name}</td><td><b>${r.value} Cr</b></td><td style="color:${ptsColor}; font-weight:bold;">${r.points} pt</td></tr>`;
             });
             document.getElementById('tb-listino').innerHTML = listinoHtml;
 
-            renderRosterTable('tb-rosa1', 'info-p1', state.p1);
-            renderRosterTable('tb-rosa2', 'info-p2', state.p2);
             renderRanking();
-        }
-
-        function renderRosterTable(tbodyId, infoId, participant) {
-            const tbody = document.getElementById(tbodyId);
-            const infoDiv = document.getElementById(infoId);
-            
-            if (!participant.roster || participant.roster.length === 0) {
-                infoDiv.innerHTML = `<span style="color:var(--error);">Rosa non ancora definita!</span>`;
-                tbody.innerHTML = '';
-                return;
-            }
-
-            let totalVal = 0;
-            let html = '';
-            participant.roster.forEach(rName => {
-                const r = state.riders.find(x => x.name === rName);
-                const val = r ? r.value : 0;
-                totalVal += val;
-                const isStarter = participant.starters.includes(rName);
-                html += `<tr><td>${rName} ${isStarter ? '<span class="status-badge status-ok">TITOLARE</span>' : ''}</td><td>${val} Cr</td></tr>`;
-            });
-
-            infoDiv.innerHTML = `<p style="font-size:0.85rem; margin-bottom:8px;">Valore Squadra: <b>${totalVal} Cr</b> | Budget Residuo: <b>${participant.budget} Cr</b></p>`;
-            tbody.innerHTML = html;
         }
 
         function addNewRider() {
@@ -1435,7 +1558,7 @@
                 statusMsg.innerHTML = `
                     <div class="status-badge status-ok" style="font-size:0.85rem; padding:8px 12px; margin-bottom:15px; width:100%; text-align:center;">
                         Rose Iniziali già confermate e bloccate.<br>
-                        <span style="font-weight:normal; font-size:0.75rem;">Le rose aggiornate si consultano nella scheda Home, mentre per le modifiche usa la scheda Mercato.</span>
+                        <span style="font-weight:normal; font-size:0.75rem;">Le rose aggiornate si consultano cliccando sul team nella scheda Home, mentre per le modifiche usa la scheda Mercato.</span>
                     </div>`;
                 saveBtn.style.display = 'none';
             } else {
@@ -1538,64 +1661,7 @@
             state.p2.budget = max2 - c2;
 
             saveState();
-            alert("Rose salvate e bloccate con successo sul Cloud!");
-            switchTab('formazione');
-        }
-
-        function renderStartersInputs() {
-            const pId = currentUserId;
-            const p = (pId === '1') ? state.p1 : state.p2;
-            const container = document.getElementById('starters-checkboxes');
-            const statusMsg = document.getElementById('lineup-status-msg');
-            const formContainer = document.getElementById('lineup-form-container');
-
-            container.innerHTML = '';
-
-            if (!p.roster || p.roster.length < 7) {
-                statusMsg.innerHTML = `<div class="alert">La rosa di ${p.name} non è ancora definita! Vai nella scheda 'Rose'.</div>`;
-                formContainer.style.display = 'none';
-                return;
-            }
-
-            statusMsg.innerHTML = '';
-            formContainer.style.display = 'block';
-
-            p.roster.forEach(rName => {
-                const isChecked = p.starters && p.starters.includes(rName) ? 'checked' : '';
-                container.innerHTML += `
-                    <div class="checkbox-group">
-                        <input type="checkbox" name="starter-player" value="${rName}" id="chk-${rName}" ${isChecked} onchange="limitCheckboxes('starter-player', 5)">
-                        <label for="chk-${rName}">${rName}</label>
-                    </div>`;
-            });
-        }
-
-        function limitCheckboxes(groupName, maxAllowed) {
-            const checkboxes = document.getElementsByName(groupName);
-            const checkedCount = Array.from(checkboxes).filter(c => c.checked).length;
-
-            if (checkedCount > maxAllowed) {
-                event.target.checked = false;
-                alert(`Puoi selezionare al massimo ${maxAllowed} titolari!`);
-            }
-        }
-
-        function saveLineupsIndependent() {
-            const pId = currentUserId;
-            const p = (pId === '1') ? state.p1 : state.p2;
-
-            const selectedStarters = Array.from(document.getElementsByName('starter-player'))
-                .filter(c => c.checked).map(c => c.value);
-
-            if (selectedStarters.length !== 5) {
-                alert("Devi selezionare esattamente 5 titolari!");
-                return;
-            }
-
-            p.starters = selectedStarters;
-
-            saveState();
-            alert(`Formazione di ${p.name} salvata con successo sul Cloud!`);
+            alert("Rose salvate e bloccate con successo sul Cloud! Ora clicca sul tuo team in Home per scegliere i 5 titolari.");
             switchTab('home');
         }
 
@@ -1696,7 +1762,7 @@
 
         function generateRacePreview() {
             if (state.p1.starters.length !== 5 || state.p2.starters.length !== 5) {
-                alert("Schiera prima le formazioni di 5 titolari nella scheda Formazione!");
+                alert("Entrambi i team devono avere 5 titolari schierati (clicca sul team nella schermata Home)!");
                 return;
             }
 
@@ -1843,14 +1909,13 @@
 
             state.p1.tradeDone = false;
             state.p2.tradeDone = false;
-            state.p1.starters = [];
-            state.p2.starters = [];
+            // Le formazioni (state.p1.starters e state.p2.starters) RESTANO schierate per la gara successiva!
 
             document.getElementById('race-name').value = '';
             currentPendingRace = null;
 
             saveState();
-            alert(`Gara Pubblicata e sincronizzata sul Cloud!`);
+            alert(`Gara Pubblicata e sincronizzata sul Cloud! Le formazioni restano confermate per la prossima gara.`);
             switchTab('historico');
         }
 
@@ -1936,7 +2001,8 @@
             const outSel = document.getElementById('market-out');
             outSel.innerHTML = `<option value="">-- Seleziona --</option>` + p.roster.map(rName => {
                 const r = state.riders.find(x => x.name === rName);
-                return `<option value="${rName}">${rName} (${r ? r.value : 0} Cr)</option>`;
+                const isStarter = (p.starters || []).includes(rName);
+                return `<option value="${rName}">${rName} (${r ? r.value : 0} Cr)${isStarter ? ' [TITOLARE]' : ''}</option>`;
             }).join('');
 
             const inSel = document.getElementById('market-in');
@@ -1990,6 +2056,7 @@
 
             const outRider = state.riders.find(r => r.name === outName);
             const outVal = outRider ? outRider.value : 0;
+            const wasStarter = (p.starters || []).includes(outName);
 
             const inRider = state.riders.find(r => r.name === inName);
             const inVal = inRider ? inRider.value : 0;
@@ -1999,8 +2066,8 @@
             const calcDiv = document.getElementById('market-calc');
             calcDiv.innerHTML = `
                 <p>Budget Attuale: <b>${p.budget} Cr</b></p>
-                <p>Valore Corridore Ceduto: <b>+${outVal} Cr</b></p>
-                ${inName ? `<p>Valore Corridore Acquistato: <b>-${inVal} Cr</b></p>` : ''}
+                <p>Valore Corridore Ceduto: <b>+${outVal} Cr</b> (${wasStarter ? 'TITOLARE' : 'NON SCHIERATO'})</p>
+                ${inName ? `<p>Valore Corridore Acquistato: <b>-${inVal} Cr</b> (entrerà come <b>${wasStarter ? 'TITOLARE' : 'NON SCHIERATO'}</b>)</p>` : ''}
                 <hr style="margin:8px 0; border-color:var(--border);">
                 <p style="font-size:1rem;">Nuovo Budget Residuo: <b style="color:${newBudget >= 0 ? 'var(--secondary)' : 'var(--error)'}">${newBudget} Cr</b></p>
             `;
@@ -2027,17 +2094,23 @@
                 return;
             }
 
+            const wasStarter = (p.starters || []).includes(outName);
+
             p.roster = p.roster.filter(r => r !== outName);
             p.roster.push(inName);
-            p.starters = p.starters.filter(r => r !== outName);
+
+            if (wasStarter) {
+                p.starters = (p.starters || []).filter(r => r !== outName);
+                p.starters.push(inName);
+            } else {
+                p.starters = (p.starters || []).filter(r => r !== outName);
+            }
 
             p.budget = newBudget;
             p.tradeDone = true;
 
             saveState();
-            alert(`Scambio effettuato e sincronizzato sul Cloud!
-Cessione: ${outName}
-Acquisto: ${inName}`);
+            alert(`Scambio effettuato e sincronizzato sul Cloud!\nCessione: ${outName}\nAcquisto: ${inName} (${wasStarter ? 'TITOLARE' : 'NON SCHIERATO'})`);
             
             resetAndRenderMarketOptions();
             switchTab('home');
@@ -2111,7 +2184,7 @@ Acquisto: ${inName}`);
             summaryEl.innerHTML = `
                 <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; background:#202020; padding:10px; border-radius:6px; border:1px solid #333; font-size:0.82rem;">
                     <div>Valore: <b style="color:var(--primary);">${currentVal} Cr</b></div>
-                    <div>Pt FCX: <b style="color:${totalFcxPts >= 0 ? 'var(--secondary)' : 'var(--error)'};">${totalFcxPts} pt</b></div>
+                    <div>Punti FCX: <b style="color:${totalFcxPts >= 0 ? 'var(--secondary)' : 'var(--error)'};">${totalFcxPts} pt</b></div>
                     <div>Ranking: <b style="color:var(--secondary);">${totalRankingPts} pt</b></div>
                 </div>
             `;
