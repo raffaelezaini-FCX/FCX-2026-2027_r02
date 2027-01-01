@@ -10,7 +10,7 @@
     },
     {
       "name": "vandeputte n.",
-      "value": 60
+      "value": 59
     },
     {
       "name": "van aert w.",
@@ -86,7 +86,7 @@
     },
     {
       "name": "van de putte v.",
-      "value": 15
+      "value": 16
     },
     {
       "name": "hermans q.",
@@ -2844,7 +2844,7 @@
         "vantourenhout m.",
         "hendrikx m.",
         "corsus y.",
-        "vandeputte n.",
+        "van de putte v.",
         "fontana f.",
         "kamp r.",
         "michels j."
@@ -2907,9 +2907,9 @@
           "newVal": 76
         },
         {
-          "name": "vandeputte n.",
+          "name": "van de putte v.",
           "delta": 1,
-          "newVal": 60
+          "newVal": 15
         },
         {
           "name": "van aert w.",
@@ -3048,7 +3048,7 @@
         {
           "name": "van de putte v.",
           "delta": 1,
-          "newVal": 15
+          "newVal": 16
         },
         {
           "name": "hermans q.",
