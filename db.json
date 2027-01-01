@@ -62,7 +62,7 @@
     },
     {
       "name": "kuypers g.",
-      "value": 37
+      "value": 36
     },
     {
       "name": "vandebosch t.",
@@ -2966,10 +2966,12 @@
         "michels j."
       ],
       "dnfs": [
-        "hermans q."
+        "hermans q.",
+        "kuypers g.",
+        "haverdings d."
       ],
       "p1Points": 37,
-      "p2Points": 42,
+      "p2Points": 37,
       "p1Details": [
         {
           "name": "bellens j.",
@@ -2999,7 +3001,7 @@
         },
         {
           "name": "kuypers g.",
-          "points": 0
+          "points": -5
         },
         {
           "name": "van der poel m.",
@@ -3054,6 +3056,11 @@
           "name": "hermans q.",
           "delta": -1,
           "newVal": 15
+        },
+        {
+          "name": "kuypers g.",
+          "delta": -1,
+          "newVal": 36
         }
       ]
     }
