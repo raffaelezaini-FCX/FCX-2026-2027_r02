@@ -2,11 +2,11 @@
   "riders": [
     {
       "name": "van der poel m.",
-      "value": 71
+      "value": 73
     },
     {
       "name": "vantourenhout m.",
-      "value": 76
+      "value": 77
     },
     {
       "name": "vandeputte n.",
@@ -14,11 +14,11 @@
     },
     {
       "name": "van aert w.",
-      "value": 53
+      "value": 54
     },
     {
       "name": "nieuwenhuis j.",
-      "value": 52
+      "value": 53
     },
     {
       "name": "sweeck l.",
@@ -38,7 +38,7 @@
     },
     {
       "name": "verstrynge e.",
-      "value": 34
+      "value": 36
     },
     {
       "name": "del grosso t.",
@@ -54,7 +54,7 @@
     },
     {
       "name": "mason c.",
-      "value": 38
+      "value": 39
     },
     {
       "name": "ronhaar p.",
@@ -86,11 +86,11 @@
     },
     {
       "name": "van de putte v.",
-      "value": 14
+      "value": 15
     },
     {
       "name": "hermans q.",
-      "value": 16
+      "value": 15
     },
     {
       "name": "corsus y.",
@@ -275,7 +275,7 @@
   ],
   "p1": {
     "name": "BOGI",
-    "score": 1150,
+    "score": 1187,
     "budget": 24,
     "roster": [
       "bellens j.",
@@ -293,12 +293,12 @@
       "fontana f.",
       "van der poel m."
     ],
-    "tradeDone": true,
+    "tradeDone": false,
     "initialBudget": 170
   },
   "p2": {
     "name": "JACOPO",
-    "score": 1072,
+    "score": 1114,
     "budget": 6,
     "roster": [
       "meeussen w.",
@@ -316,10 +316,10 @@
       "van aert w.",
       "corsus y."
     ],
-    "tradeDone": true,
+    "tradeDone": false,
     "initialBudget": 170
   },
-  "raceCount": 24,
+  "raceCount": 25,
   "raceHistory": [
     {
       "id": 1,
@@ -2945,6 +2945,115 @@
           "name": "van den eijnden g.",
           "delta": -1,
           "newVal": 3
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "type": "X2O",
+      "name": "Baal",
+      "date": "2027-01-01",
+      "top10": [
+        "van der poel m.",
+        "verstrynge e.",
+        "vantourenhout m.",
+        "mason c.",
+        "van aert w.",
+        "nieuwenhuis j.",
+        "van de putte v.",
+        "meeussen w.",
+        "kamp r.",
+        "michels j."
+      ],
+      "dnfs": [
+        "hermans q."
+      ],
+      "p1Points": 37,
+      "p2Points": 42,
+      "p1Details": [
+        {
+          "name": "bellens j.",
+          "points": 0
+        },
+        {
+          "name": "nys t.",
+          "points": 0
+        },
+        {
+          "name": "van aert w.",
+          "points": 10
+        },
+        {
+          "name": "fontana f.",
+          "points": 0
+        },
+        {
+          "name": "van der poel m.",
+          "points": 27
+        }
+      ],
+      "p2Details": [
+        {
+          "name": "meeussen w.",
+          "points": 5
+        },
+        {
+          "name": "kuypers g.",
+          "points": 0
+        },
+        {
+          "name": "van der poel m.",
+          "points": 27
+        },
+        {
+          "name": "van aert w.",
+          "points": 10
+        },
+        {
+          "name": "corsus y.",
+          "points": 0
+        }
+      ],
+      "priceChanges": [
+        {
+          "name": "van der poel m.",
+          "delta": 2,
+          "newVal": 73
+        },
+        {
+          "name": "vantourenhout m.",
+          "delta": 1,
+          "newVal": 77
+        },
+        {
+          "name": "van aert w.",
+          "delta": 1,
+          "newVal": 54
+        },
+        {
+          "name": "nieuwenhuis j.",
+          "delta": 1,
+          "newVal": 53
+        },
+        {
+          "name": "verstrynge e.",
+          "delta": 2,
+          "newVal": 36
+        },
+        {
+          "name": "mason c.",
+          "delta": 1,
+          "newVal": 39
+        },
+        {
+          "name": "van de putte v.",
+          "delta": 1,
+          "newVal": 15
+        },
+        {
+          "name": "hermans q.",
+          "delta": -1,
+          "newVal": 15
         }
       ]
     }
