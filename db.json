@@ -30,11 +30,11 @@
     },
     {
       "name": "wyseure j.",
-      "value": 59
+      "value": 61
     },
     {
       "name": "orts f.",
-      "value": 39
+      "value": 40
     },
     {
       "name": "verstrynge e.",
@@ -74,7 +74,7 @@
     },
     {
       "name": "hendrikx m.",
-      "value": 18
+      "value": 19
     },
     {
       "name": "meeussen w.",
@@ -82,7 +82,7 @@
     },
     {
       "name": "kuhn k.",
-      "value": 24
+      "value": 25
     },
     {
       "name": "van de putte v.",
@@ -98,7 +98,7 @@
     },
     {
       "name": "fontana f.",
-      "value": 10
+      "value": 11
     },
     {
       "name": "ferdinande a.",
@@ -150,7 +150,7 @@
     },
     {
       "name": "viezzi s.",
-      "value": 2
+      "value": 4
     },
     {
       "name": "van lierop d.",
@@ -214,7 +214,7 @@
     },
     {
       "name": "loockx l.",
-      "value": 1
+      "value": 2
     },
     {
       "name": "jezek v.",
@@ -275,7 +275,7 @@
   ],
   "p1": {
     "name": "BOGI",
-    "score": 1187,
+    "score": 1209,
     "budget": 1,
     "roster": [
       "bellens j.",
@@ -293,12 +293,12 @@
       "fontana f.",
       "kuhn k."
     ],
-    "tradeDone": true,
+    "tradeDone": false,
     "initialBudget": 170
   },
   "p2": {
     "name": "JACOPO",
-    "score": 1109,
+    "score": 1114,
     "budget": 18,
     "roster": [
       "meeussen w.",
@@ -316,10 +316,10 @@
       "corsus y.",
       "michels j."
     ],
-    "tradeDone": true,
+    "tradeDone": false,
     "initialBudget": 170
   },
-  "raceCount": 25,
+  "raceCount": 26,
   "raceHistory": [
     {
       "id": 1,
@@ -3061,6 +3061,108 @@
           "name": "kuypers g.",
           "delta": -1,
           "newVal": 36
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "type": "Superprestige",
+      "name": "Gullegem",
+      "date": "2027-01-02",
+      "top10": [
+        "wyseure j.",
+        "viezzi s.",
+        "fontana f.",
+        "hendrikx m.",
+        "orts f.",
+        "loockx l.",
+        "kuhn k.",
+        "corsus y.",
+        "van de putte v.",
+        "merlier t."
+      ],
+      "dnfs": [],
+      "p1Points": 22,
+      "p2Points": 5,
+      "p1Details": [
+        {
+          "name": "bellens j.",
+          "points": 0
+        },
+        {
+          "name": "nys t.",
+          "points": 0
+        },
+        {
+          "name": "van aert w.",
+          "points": 0
+        },
+        {
+          "name": "fontana f.",
+          "points": 15
+        },
+        {
+          "name": "kuhn k.",
+          "points": 7
+        }
+      ],
+      "p2Details": [
+        {
+          "name": "meeussen w.",
+          "points": 0
+        },
+        {
+          "name": "kuypers g.",
+          "points": 0
+        },
+        {
+          "name": "groenendal b.",
+          "points": 0
+        },
+        {
+          "name": "corsus y.",
+          "points": 5
+        },
+        {
+          "name": "michels j.",
+          "points": 0
+        }
+      ],
+      "priceChanges": [
+        {
+          "name": "wyseure j.",
+          "delta": 2,
+          "newVal": 61
+        },
+        {
+          "name": "orts f.",
+          "delta": 1,
+          "newVal": 40
+        },
+        {
+          "name": "hendrikx m.",
+          "delta": 1,
+          "newVal": 19
+        },
+        {
+          "name": "kuhn k.",
+          "delta": 1,
+          "newVal": 25
+        },
+        {
+          "name": "fontana f.",
+          "delta": 1,
+          "newVal": 11
+        },
+        {
+          "name": "viezzi s.",
+          "delta": 2,
+          "newVal": 4
+        },
+        {
+          "name": "loockx l.",
+          "delta": 1,
+          "newVal": 2
         }
       ]
     }
